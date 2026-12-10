@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { Logo } from "./Logo";
 import { INDUSTRIES, NAV, SITE } from "@/lib/site";
-import { publishedPosts } from "@/lib/posts";
 
 export function Footer() {
   return (
@@ -19,7 +18,7 @@ export function Footer() {
           </div>
         </div>
         <FooterCol title="Solutions" links={INDUSTRIES.map((i) => ({ label: `AI receptionist for ${i.short === "CPA firms" ? "CPA firms" : i.short.toLowerCase()}`, href: `/${i.slug}` }))} />
-        <FooterCol title="Company" links={NAV.filter((n) => n.href !== "/blog" || publishedPosts().length > 0)} />
+        <FooterCol title="Company" links={NAV} />
         <FooterCol
           title="Legal"
           small

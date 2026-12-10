@@ -5,9 +5,8 @@ import { useEffect, useState } from "react";
 import { AnimatePresence, m } from "motion/react";
 import { Logo } from "./Logo";
 import { INDUSTRIES, NAV, SITE } from "@/lib/site";
-import { publishedPosts } from "@/lib/posts";
 
-const LINKS = NAV.filter((n) => n.href !== "/blog" || publishedPosts().length > 0);
+const LINKS = NAV;
 
 export function Header() {
   const [scrolled, setScrolled] = useState(false);

@@ -57,6 +57,7 @@ const REQUIRED = {
   FAQPage: ["mainEntity"],
   BreadcrumbList: ["itemListElement"],
   Article: ["headline", "author", "datePublished", "dateModified"],
+  BlogPosting: ["headline", "author", "datePublished", "dateModified", "image"],
 };
 console.log("\n== JSON-LD ==");
 for (const [path, html] of Object.entries(pages)) {

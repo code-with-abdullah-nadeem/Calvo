@@ -299,7 +299,7 @@ export const INDUSTRIES: Industry[] = [
         a: "No. Calls are pointed at your Calvo agent, so the number your guests already have keeps working. On a managed plan we set that up for you.",
       },
     ],
-    blogSlug: "ai-receptionist-vs-answering-service-vs-voicemail",
+    blogSlug: "ai-receptionist-for-restaurants",
   },
 
   /* ─────────────────────────── Cafes ─────────────────────────── */
@@ -426,7 +426,7 @@ export const INDUSTRIES: Industry[] = [
         a: "No. Calls are pointed at your Calvo agent, so the number your customers already have keeps working.",
       },
     ],
-    blogSlug: "ai-receptionist-cost",
+    blogSlug: "ai-receptionist-for-coffee-shops",
   },
 
   /* ─────────────────────────── Service businesses ─────────────────────────── */
@@ -558,6 +558,6 @@ export const INDUSTRIES: Industry[] = [
         a: "A message-taking service writes down who called so someone can call them back. Calvo handles the call itself: it answers, qualifies the caller, and routes or escalates them on rules you set.",
       },
     ],
-    blogSlug: "ai-receptionist-vs-answering-service-vs-voicemail",
+    blogSlug: "what-is-an-ai-receptionist",
   },
 ];

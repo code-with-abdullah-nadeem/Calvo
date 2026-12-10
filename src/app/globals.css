@@ -172,3 +172,108 @@ body::after {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Blog article body (rendered Markdown) */
+.prose-calvo {
+  font-size: 17px;
+  line-height: 1.75;
+  color: rgb(244 243 238 / 0.78);
+}
+.prose-calvo > * + * {
+  margin-top: 1.25rem;
+}
+.prose-calvo h2 {
+  margin-top: 3.5rem;
+  scroll-margin-top: 8rem;
+  font-family: var(--font-display);
+  font-size: 1.875rem;
+  line-height: 1.15;
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  color: var(--color-paper);
+}
+.prose-calvo h3 {
+  margin-top: 2.25rem;
+  scroll-margin-top: 8rem;
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  color: var(--color-paper);
+}
+.prose-calvo strong {
+  font-weight: 600;
+  color: var(--color-paper);
+}
+.prose-calvo a {
+  color: var(--color-mint);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-color: rgb(135 176 158 / 0.4);
+}
+.prose-calvo a:hover {
+  text-decoration-color: var(--color-mint);
+}
+.prose-calvo ul,
+.prose-calvo ol {
+  padding-left: 1.4rem;
+}
+.prose-calvo ul {
+  list-style: disc;
+}
+.prose-calvo ol {
+  list-style: decimal;
+}
+.prose-calvo li + li {
+  margin-top: 0.5rem;
+}
+.prose-calvo li::marker {
+  color: var(--color-mint);
+}
+.prose-calvo blockquote {
+  border: 1px solid rgb(135 176 158 / 0.25);
+  background: rgb(135 176 158 / 0.06);
+  border-radius: 1rem;
+  padding: 1.1rem 1.5rem;
+  font-family: var(--font-mono);
+  font-size: 15px;
+  color: var(--color-paper);
+}
+.prose-calvo .table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--color-line);
+  border-radius: 1rem;
+}
+.prose-calvo table {
+  width: 100%;
+  min-width: 560px;
+  border-collapse: collapse;
+  font-size: 14.5px;
+  line-height: 1.5;
+}
+.prose-calvo th {
+  background: rgb(255 255 255 / 0.03);
+  text-align: left;
+  padding: 0.75rem 1rem;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 400;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-mute);
+}
+.prose-calvo td {
+  border-top: 1px solid var(--color-line);
+  padding: 0.75rem 1rem;
+}
+.prose-calvo td:first-child {
+  font-weight: 500;
+  color: var(--color-paper);
+}
+.prose-calvo em {
+  color: var(--color-mute);
+}
+.prose-calvo hr {
+  border-color: var(--color-line);
+  margin: 3rem 0;
+}

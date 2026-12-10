@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Reveal, WordsRise } from "./Reveal";
 import { INDUSTRIES, type Industry } from "@/lib/site";
-import { POSTS } from "@/lib/posts";
+import { getPost } from "@/lib/posts";
 
 export function Problems({ industry }: { industry: Industry }) {
   return (
@@ -191,7 +191,8 @@ export function CostTeaser({ industry }: { industry: Industry }) {
 
 export function Related({ industry }: { industry: Industry }) {
   const others = INDUSTRIES.filter((i) => i.slug !== industry.slug);
-  const post = POSTS.find((p) => p.slug === industry.blogSlug && !p.draft);
+  const found = getPost(industry.blogSlug);
+  const post = found && !found.draft ? found : undefined;
   const links = [
     ...others.map((o) => ({ href: `/${o.slug}`, label: `AI receptionist for ${o.short === "Service businesses" ? "service businesses" : o.short === "CPA firms" ? "CPA firms" : o.short.toLowerCase()}` })),
     { href: "/pricing", label: "Calvo pricing and plans" },
