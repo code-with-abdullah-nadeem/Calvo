@@ -5,6 +5,7 @@
 ## Framework
 
 - Next.js **16.5.1** (App Router, Turbopack, `cacheComponents: true`), React 19.3, TypeScript.
+- One web font (Inter via `next/font`); headings use Inter, labels the system monospace stack.
 - Tailwind CSS 4.3 (CSS-first config in `src/app/globals.css`; custom classes are `@utility` blocks).
 - Motion 15 (`motion/react`) for animation.
 
@@ -26,13 +27,16 @@
 - `src/components/Sections.tsx`: MissedCalls, HowItWorks, Features, Marquee, Results, Calculator, Pricing, Faq, BookDemo, IndustriesGrid.
 - `src/components/Hero.tsx` + `LiveConsole.tsx`: hero and animated call console, used by home and every industry page.
 - `src/components/IndustryBlocks.tsx`: industry-only sections.
-- `src/app/[industry]/page.tsx`: one template for the four `/for-*` pages (static params).
+- `src/components/vertical/VerticalPage.tsx`: one template for the four `/for-*` pages, each a static folder in `src/app/for-*/` (a dynamic catch-all made unknown URLs return 200).
+- Industry copy lives in `src/lib/industries.ts`; blog posts in `src/lib/posts.ts`; page list + sitemap dates in `src/lib/routes.ts`.
 - Header/Footer/Assistant/ScrollReset are in `src/app/layout.tsx`.
 
 ## Analytics
 
-- None in the rebuilt repo at the start of this work. The live (old) site loads GA4 measurement ID `G-8VK1GRS0MR` via gtag; it is re-added in task 9.
+- `src/components/Analytics.tsx` (rendered in `src/app/layout.tsx`): GA4 `G-8VK1GRS0MR` (from the live site), lazy-loaded, page_view per route, CTA/FAQ/form events. Sends hits only on getcalvo.com hosts.
 
 ## Checks
 
+- `bash scripts/serve.sh` restarts the local production server on :3458 (kills only that port).
+- `bash scripts/lighthouse.sh <dir>` + `node scripts/lh-summary.mjs <dir>` — mobile Lighthouse for every page.
 - `node scripts/seo-check.mjs [baseUrl]` — sitemap/canonical, JSON-LD, shared-text %, internal links, homepage figures. Run against `npx next start -p 3458` after `npm run build`.
