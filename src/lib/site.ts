@@ -1,11 +1,10 @@
 export const SITE = {
   name: "Calvo",
-  url: "https://getcalvo.com",
+  url: "https://www.getcalvo.com",
   tagline: "AI calling agents, custom-trained per business.",
   phone: { label: "+1 (480) 480-6524", href: "tel:+14804806524" },
   whatsapp: { label: "+1 (425) 477-8523", href: "https://wa.me/14254778523" },
   signIn: "https://agents.getcalvo.com/",
-  formerly: "Digivixo",
 };
 
 export const NAV = [

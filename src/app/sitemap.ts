@@ -1,12 +1,12 @@
 import type { MetadataRoute } from "next";
-import { INDUSTRIES, SITE } from "@/lib/site";
+import { SITE } from "@/lib/site";
+import { ROUTES } from "@/lib/routes";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const now = new Date("2026-12-10");
-  return [
-    { url: SITE.url, lastModified: now, changeFrequency: "weekly", priority: 1 },
-    ...INDUSTRIES.map((i) => ({ url: `${SITE.url}/${i.slug}`, lastModified: now, changeFrequency: "monthly" as const, priority: 0.8 })),
-    { url: `${SITE.url}/privacy`, lastModified: now, changeFrequency: "yearly", priority: 0.3 },
-    { url: `${SITE.url}/terms`, lastModified: now, changeFrequency: "yearly", priority: 0.3 },
-  ];
+  return ROUTES.map((r) => ({
+    url: `${SITE.url}${r.path}`,
+    lastModified: new Date(r.updated),
+    changeFrequency: r.changeFrequency,
+    priority: r.priority,
+  }));
 }

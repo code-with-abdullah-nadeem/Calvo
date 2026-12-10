@@ -47,7 +47,7 @@ export function Footer() {
 
       <div className="container-x flex flex-col gap-3 border-t border-line py-6 text-[13px] text-mute sm:flex-row sm:items-center sm:justify-between">
         <p>
-          © 2026 Calvo. All rights reserved. Calvo was formerly {SITE.formerly}.
+          © 2026 Calvo. All rights reserved.
         </p>
         <a href="#main" className="hover:text-paper">
           Back to top ↑
