@@ -744,6 +744,7 @@ export function BookDemo() {
           <form
             onSubmit={(e) => {
               e.preventDefault();
+              window.dispatchEvent(new CustomEvent("calvo:demo_submit", { detail: type }));
               window.open(href, "_blank", "noopener,noreferrer");
             }}
           >

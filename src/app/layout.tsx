@@ -6,6 +6,7 @@ import { Footer } from "@/components/Footer";
 import { Assistant } from "@/components/Assistant";
 import { ScrollReset } from "@/components/ScrollReset";
 import { MotionProvider } from "@/components/MotionProvider";
+import { Analytics } from "@/components/Analytics";
 import { SITE } from "@/lib/site";
 
 const inter = Inter({ variable: "--font-inter", subsets: ["latin"], display: "swap" });
@@ -65,6 +66,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           Skip to main content
         </a>
         <ScrollReset />
+        <Analytics />
         <MotionProvider>
           <Header />
           <main id="main">{children}</main>
