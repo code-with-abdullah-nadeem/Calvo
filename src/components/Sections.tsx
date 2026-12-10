@@ -469,11 +469,11 @@ function Slider({
 
 /* ───────────────────────── Pricing ───────────────────────── */
 
-export function Pricing() {
+export function Pricing({ variant = "home" }: { variant?: "home" | "full" }) {
   const [mode, setMode] = useState<"managed" | "self">("managed");
   const plans = mode === "managed" ? MANAGED_PLANS : SELF_PLANS;
   return (
-    <section id="pricing" className="relative py-24 sm:py-32">
+    <section id="pricing" className={`relative ${variant === "full" ? "pb-24" : "py-24 sm:py-32"}`}>
       <div className="container-x">
         <div className="text-center">
           <Reveal>
@@ -531,9 +531,16 @@ export function Pricing() {
         </div>
         {mode === "self" && <p className="mt-6 text-center text-[13.5px] text-mute">Sign-in is for accounts we have already provisioned. New to Calvo? Talk to us first.</p>}
 
-        <div className="mt-20 grid gap-10 lg:grid-cols-[0.8fr_1.2fr]">
+        {variant === "home" ? (
+          <Reveal className="mt-10 text-center">
+            <Link href="/pricing" className="btn-ghost">
+              Full pricing, plan comparison and pricing FAQs →
+            </Link>
+          </Reveal>
+        ) : (
+          <div className="mt-20 grid gap-10 lg:grid-cols-[0.8fr_1.2fr]">
           <Reveal>
-            <h3 className="font-display text-3xl font-medium tracking-tight sm:text-4xl">Why Calvo costs more than a chatbot subscription</h3>
+            <h2 className="font-display text-3xl font-medium tracking-tight sm:text-4xl">Why Calvo costs more than a chatbot subscription</h2>
             <p className="mt-4 text-paper/60">
               Self-serve AI phone tools hand you a dashboard and leave the work to you. Calvo is run for you. Every item below is included in every managed plan, not sold as an add-on or billed as professional services.
             </p>
@@ -542,12 +549,13 @@ export function Pricing() {
             {WHY.map((w, i) => (
               <Reveal as="li" key={w.title} delay={i * 0.06} className="bg-ink p-7">
                 <span className="font-mono text-[12px] text-mint">0{i + 1}</span>
-                <h4 className="mt-3 text-lg font-medium">{w.title}</h4>
+                <h3 className="mt-3 text-lg font-medium">{w.title}</h3>
                 <p className="mt-2 text-[14.5px] leading-relaxed text-paper/55">{w.body}</p>
               </Reveal>
             ))}
           </ul>
         </div>
+        )}
 
         <Reveal className="pane mt-10 flex flex-col items-start justify-between gap-6 p-8 sm:flex-row sm:items-center sm:p-10">
           <div>
@@ -611,22 +619,36 @@ function PlanCard({ plan }: { plan: Plan }) {
 
 /* ───────────────────────── FAQ ───────────────────────── */
 
-export function Faq() {
+export function Faq({
+  items = FAQ,
+  id = "faq",
+  eyebrow = "Questions",
+  title = "AI receptionist questions,",
+  accent = "answered.",
+  onOpen,
+}: {
+  items?: { q: string; a: string }[];
+  id?: string;
+  eyebrow?: string;
+  title?: string;
+  accent?: string;
+  onOpen?: (q: string) => void;
+}) {
   const [open, setOpen] = useState<number | null>(0);
   return (
-    <section id="faq" className="relative border-t border-line py-24 sm:py-32">
+    <section id={id} className="relative border-t border-line py-24 sm:py-32">
       <div className="container-x grid gap-14 lg:grid-cols-[0.8fr_1.2fr]">
         <div className="lg:sticky lg:top-32 lg:self-start">
           <Reveal>
-            <p className="eyebrow">Questions</p>
+            <p className="eyebrow">{eyebrow}</p>
           </Reveal>
           <h2 className="h-section mt-6">
-            <WordsRise text="AI receptionist questions," /> <WordsRise text="answered." className="text-gradient" delay={0.25} />
+            <WordsRise text={title} /> <WordsRise text={accent} className="text-gradient" delay={0.25} />
           </h2>
           <Reveal delay={0.2}>
             <p className="mt-6 max-w-sm text-paper/60">
-              The things people ask before they call. If yours is not here, ask the assistant in the corner or call{" "}
-              <a href={SITE.phone.href} className="text-mint underline-offset-4 hover:underline">
+              If your question is not here, ask the assistant in the corner or call{" "}
+              <a href={SITE.phone.href} data-cta="call" className="text-mint underline-offset-4 hover:underline">
                 {SITE.phone.label}
               </a>
               .
@@ -634,7 +656,7 @@ export function Faq() {
           </Reveal>
         </div>
         <ul className="divide-y divide-line border-y border-line">
-          {FAQ.map((f, i) => {
+          {items.map((f, i) => {
             const isOpen = open === i;
             return (
               <li key={f.q}>
@@ -642,7 +664,12 @@ export function Faq() {
                   <button
                     type="button"
                     aria-expanded={isOpen}
-                    onClick={() => setOpen(isOpen ? null : i)}
+                    aria-controls={`${id}-a-${i}`}
+                    onClick={() => {
+                      setOpen(isOpen ? null : i);
+                      if (!isOpen) onOpen?.(f.q);
+                      if (!isOpen) window.dispatchEvent(new CustomEvent("calvo:faq", { detail: f.q }));
+                    }}
                     className="group flex w-full items-center justify-between gap-6 py-6 text-left"
                   >
                     <span className={`text-[17px] font-medium transition sm:text-lg ${isOpen ? "text-mint" : "text-paper group-hover:text-mint"}`}>{f.q}</span>
@@ -651,19 +678,15 @@ export function Faq() {
                     </span>
                   </button>
                 </h3>
-                <AnimatePresence initial={false}>
-                  {isOpen && (
-                    <motion.div
-                      initial={{ height: 0, opacity: 0 }}
-                      animate={{ height: "auto", opacity: 1 }}
-                      exit={{ height: 0, opacity: 0 }}
-                      transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-                      className="overflow-hidden"
-                    >
-                      <p className="max-w-2xl pb-6 leading-relaxed text-paper/60">{f.a}</p>
-                    </motion.div>
-                  )}
-                </AnimatePresence>
+                {/* Answer stays in the HTML when closed so crawlers and FAQPage schema see it. */}
+                <div
+                  id={`${id}-a-${i}`}
+                  className={`grid transition-[grid-template-rows,opacity] duration-400 ease-out ${isOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"}`}
+                >
+                  <div className="overflow-hidden">
+                    <p className="max-w-2xl pb-6 leading-relaxed text-paper/60">{f.a}</p>
+                  </div>
+                </div>
               </li>
             );
           })}

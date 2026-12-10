@@ -9,139 +9,26 @@ export const SITE = {
 
 export const NAV = [
   { label: "How it works", href: "/#how-it-works" },
-  { label: "What you get", href: "/#what-you-get" },
   { label: "Results", href: "/#results" },
-  { label: "Pricing", href: "/#pricing" },
+  { label: "Pricing", href: "/pricing" },
+  { label: "Blog", href: "/blog" },
   { label: "FAQ", href: "/#faq" },
+];
+
+/** FAQ entries shown (and marked up) on /pricing — taken verbatim from FAQ below. */
+export const PRICING_FAQ_QUESTIONS = [
+  "How much does an AI receptionist cost?",
+  "What is the difference between the self-configure and managed plans?",
+  "Why are the managed plans so much more expensive?",
+  "Is there a trial or a guarantee?",
+  "What happens if I go over my included minutes?",
+  "Can I move between plans?",
 ];
 
 export type Line = { who: "Caller" | "Calvo"; text: string };
 
-export type Industry = {
-  slug: string;
-  name: string;
-  short: string;
-  eyebrow: string;
-  title: string;
-  titleAccent: string;
-  lede: string;
-  metaTitle: string;
-  metaDescription: string;
-  callLabel: string;
-  transcript: Line[];
-  problemsTitle: string;
-  problems: { title: string; body: string }[];
-  handles: string[];
-  showResult?: boolean;
-};
-
-export const INDUSTRIES: Industry[] = [
-  {
-    slug: "for-cpa-firms",
-    name: "CPA & Accounting Firms",
-    short: "CPA firms",
-    eyebrow: "For CPA & accounting firms",
-    title: "Your firm stops losing calls at the",
-    titleAccent: "worst time of year.",
-    lede: "Calvo answers, qualifies, and routes client calls with the accuracy your clients expect — trained on how your firm actually works.",
-    metaTitle: "AI Receptionist for CPA & Accounting Firms | Calvo",
-    metaDescription:
-      "AI answering service for accounting firms. Handle tax season call volume without adding front desk staff, trained on your services, deadlines and clients.",
-    callLabel: "Inbound · tax season",
-    transcript: [
-      { who: "Caller", text: "Hi, I'm calling about my filing extension." },
-      { who: "Calvo", text: "I can help with that. Are you an existing client of the firm?" },
-      { who: "Caller", text: "Yes — since 2021." },
-      { who: "Calvo", text: "Thank you. Your account manager is with a client, so I'm logging this and routing it to them now." },
-    ],
-    problemsTitle: "What firm partners tell us",
-    problems: [
-      { title: "Peak-season overflow", body: "Missed calls stack up during tax season, exactly when every client needs an answer." },
-      { title: "A front desk buried in status calls", body: "Routine scheduling and “where is my return?” calls eat the hours your staff need for real work." },
-      { title: "No room for a bad AI experience", body: "Client trust depends on professional, accurate call handling. Calvo is tested against your real scenarios before it goes live." },
-    ],
-    handles: ["Extension & deadline questions", "New-client intake", "Appointment booking", "Document status routing", "Partner escalation", "After-hours coverage"],
-    showResult: true,
-  },
-  {
-    slug: "for-restaurants",
-    name: "Restaurants",
-    short: "Restaurants",
-    eyebrow: "For restaurants",
-    title: "The phone stops competing with your",
-    titleAccent: "dining room.",
-    lede: "Calvo takes reservations and answers questions through the dinner rush — trained on your menu, your hours, and how you seat.",
-    metaTitle: "AI Answering Service for Restaurants | Calvo",
-    metaDescription:
-      "AI phone answering for restaurants. Calvo takes reservation and takeout calls through the dinner rush, 24/7, so your staff stay on the floor.",
-    callLabel: "Inbound · Friday 7:42 pm",
-    transcript: [
-      { who: "Caller", text: "Hi — do you have a table for four tonight, around eight?" },
-      { who: "Calvo", text: "Let me check. I can do 8:15 on the patio or 8:45 inside. Which would you prefer?" },
-      { who: "Caller", text: "8:15 on the patio is perfect." },
-      { who: "Calvo", text: "Done — four at 8:15 on the patio. I'll text you a confirmation now." },
-    ],
-    problemsTitle: "What restaurant owners tell us",
-    problems: [
-      { title: "Reservations lost in the rush", body: "The phone rings hardest at 7 pm — when nobody can step away from the floor to answer it." },
-      { title: "Staff stretched across two jobs", body: "Servers and hosts can't take a phone order and run a table at the same time." },
-      { title: "Accuracy matters", body: "Orders, party sizes and allergies need to be captured fast and right, every time." },
-    ],
-    handles: ["Reservations & changes", "Takeout questions", "Hours & directions", "Menu & allergy questions", "Private dining enquiries", "Large-party escalation"],
-  },
-  {
-    slug: "for-cafes",
-    name: "Cafes",
-    short: "Cafes",
-    eyebrow: "For cafes",
-    title: "A two-person team can't work the bar",
-    titleAccent: "and the phone.",
-    lede: "Calvo picks up during the rush — orders, hours, catering questions — trained on your menu and how you actually run the counter.",
-    metaTitle: "AI Receptionist & Call Answering for Cafes | Calvo",
-    metaDescription:
-      "AI phone answering for cafes. Calvo handles order, opening hours and catering enquiry calls through the morning rush, so a small team is not stuck on the phone.",
-    callLabel: "Inbound · morning rush",
-    transcript: [
-      { who: "Caller", text: "Hey, do you do catering for office meetings?" },
-      { who: "Calvo", text: "We do — coffee boxes and pastry trays for 10 to 40 people. How many are you expecting?" },
-      { who: "Caller", text: "About twenty, next Tuesday." },
-      { who: "Calvo", text: "Great. I've taken your details and the manager will confirm the order with you by this afternoon." },
-    ],
-    problemsTitle: "What cafe owners tell us",
-    problems: [
-      { title: "Peak hours, small team", body: "The morning rush is when the phone rings most — and when nobody behind the bar has a free hand." },
-      { title: "The same questions, all day", body: "Opening hours, oat milk, parking, gluten-free. Calvo answers them so your team doesn't have to." },
-      { title: "Catering leads slipping away", body: "The big orders come in by phone. Calvo captures every one and hands it to the right person." },
-    ],
-    handles: ["Opening hours", "Menu & dietary questions", "Catering enquiries", "Order questions", "Event bookings", "Owner escalation"],
-  },
-  {
-    slug: "for-businesses",
-    name: "General Service Businesses",
-    short: "Service businesses",
-    eyebrow: "For service businesses",
-    title: "Every inbound call gets",
-    titleAccent: "answered.",
-    lede: "If your business runs on the phone, Calvo makes sure the phone runs — custom-trained on your services, your hours, your edge cases.",
-    metaTitle: "AI Receptionist for Small Business | 24/7 Answering | Calvo",
-    metaDescription:
-      "A virtual receptionist that never misses a call. Calvo answers, qualifies and routes every inbound call 24/7, trained on your services, hours and pricing logic.",
-    callLabel: "Inbound · after hours",
-    transcript: [
-      { who: "Caller", text: "Hi, I need a quote for a job this week." },
-      { who: "Calvo", text: "Happy to help. Can I get the address and a quick description of the work?" },
-      { who: "Caller", text: "It's 14 Elm Street — a leaking pipe under the kitchen sink." },
-      { who: "Calvo", text: "Got it. I've booked you a call-back first thing tomorrow and sent the details to the team." },
-    ],
-    problemsTitle: "What business owners tell us",
-    problems: [
-      { title: "Missed calls are missed revenue", body: "Every call you don't pick up goes to whoever does — usually a competitor." },
-      { title: "Voicemail doesn't convert", body: "Most callers hang up instead of leaving a message. Calvo talks to them while they're still interested." },
-      { title: "Edge cases need a human", body: "Calvo handles the routine and escalates exactly when your rules say a person should step in." },
-    ],
-    handles: ["Quotes & enquiries", "Appointment booking", "Job intake", "Service-area questions", "Urgent escalation", "After-hours coverage"],
-  },
-];
+export { INDUSTRIES } from "./industries";
+export type { Industry, QA } from "./industries";
 
 export const STEPS = [
   { title: "Tell us how your business runs", body: "We learn your services, hours, pricing logic, and the specific questions your callers actually ask." },
