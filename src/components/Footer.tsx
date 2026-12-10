@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Logo } from "./Logo";
 import { INDUSTRIES, NAV, SITE } from "@/lib/site";
+import { publishedPosts } from "@/lib/posts";
 
 export function Footer() {
   return (
@@ -17,10 +18,11 @@ export function Footer() {
             <span className="mono-label">Answering 24/7</span>
           </div>
         </div>
-        <FooterCol title="Industries" links={INDUSTRIES.map((i) => ({ label: i.name, href: `/${i.slug}` }))} />
-        <FooterCol title="Company" links={NAV} />
+        <FooterCol title="Solutions" links={INDUSTRIES.map((i) => ({ label: `AI receptionist for ${i.short === "CPA firms" ? "CPA firms" : i.short.toLowerCase()}`, href: `/${i.slug}` }))} />
+        <FooterCol title="Company" links={NAV.filter((n) => n.href !== "/blog" || publishedPosts().length > 0)} />
         <FooterCol
           title="Legal"
+          small
           links={[
             { label: "Privacy policy", href: "/privacy" },
             { label: "Terms of service", href: "/terms" },
@@ -57,14 +59,14 @@ export function Footer() {
   );
 }
 
-function FooterCol({ title, links }: { title: string; links: { label: string; href: string }[] }) {
+function FooterCol({ title, links, small = false }: { title: string; links: { label: string; href: string }[]; small?: boolean }) {
   return (
     <div className="md:col-span-2">
       <h2 className="mono-label mb-4">{title}</h2>
       <ul className="space-y-2.5">
         {links.map((l) => (
           <li key={l.href}>
-            <Link href={l.href} className="text-[14.5px] text-paper/75 transition hover:text-mint">
+            <Link href={l.href} className={`transition hover:text-mint ${small ? "text-[13px] text-mute" : "text-[14.5px] text-paper/75"}`}>
               {l.label}
             </Link>
           </li>

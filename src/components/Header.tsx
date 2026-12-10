@@ -5,6 +5,9 @@ import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { Logo } from "./Logo";
 import { INDUSTRIES, NAV, SITE } from "@/lib/site";
+import { publishedPosts } from "@/lib/posts";
+
+const LINKS = NAV.filter((n) => n.href !== "/blog" || publishedPosts().length > 0);
 
 export function Header() {
   const [scrolled, setScrolled] = useState(false);
@@ -35,7 +38,7 @@ export function Header() {
           </Link>
 
           <nav aria-label="Main" className="hidden items-center gap-0.5 xl:flex">
-            {NAV.map((n) => (
+            {LINKS.map((n) => (
               <Link key={n.href} href={n.href} className="rounded-full px-3.5 py-2 text-[14px] whitespace-nowrap text-paper/70 transition hover:bg-white/5 hover:text-paper">
                 {n.label}
               </Link>
@@ -47,40 +50,35 @@ export function Header() {
                 onClick={() => setInd((v) => !v)}
                 className="flex items-center gap-1.5 rounded-full px-3.5 py-2 text-[14px] text-paper/70 transition hover:bg-white/5 hover:text-paper"
               >
-                Industries
+                Solutions
                 <svg viewBox="0 0 12 12" className={`size-3 transition ${ind ? "rotate-180" : ""}`} aria-hidden="true">
                   <path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" strokeWidth="1.4" />
                 </svg>
               </button>
-              <AnimatePresence>
-                {ind && (
-                  <motion.div
-                    initial={{ opacity: 0, y: 8, scale: 0.98 }}
-                    animate={{ opacity: 1, y: 0, scale: 1 }}
-                    exit={{ opacity: 0, y: 6, scale: 0.98 }}
-                    transition={{ duration: 0.2 }}
-                    className="absolute top-full left-1/2 w-[340px] -translate-x-1/2 pt-3"
-                  >
-                    <ul className="pane overflow-hidden bg-ink-2/95 p-2">
-                      {INDUSTRIES.map((i, idx) => (
-                        <li key={i.slug}>
-                          <Link
-                            href={`/${i.slug}`}
-                            onClick={() => setInd(false)}
-                            className="group flex items-center justify-between rounded-xl px-4 py-3 transition hover:bg-white/5"
-                          >
-                            <span>
-                              <span className="mono-label mr-3 text-mint/70">0{idx + 1}</span>
-                              <span className="text-[14.5px]">{i.name}</span>
-                            </span>
-                            <span className="text-mint opacity-0 transition group-hover:translate-x-0.5 group-hover:opacity-100">→</span>
-                          </Link>
-                        </li>
-                      ))}
-                    </ul>
-                  </motion.div>
-                )}
-              </AnimatePresence>
+              {/* Always in the HTML so the solution pages are linked from every page; shown on hover/click. */}
+              <div
+                className={`absolute top-full left-1/2 w-[340px] -translate-x-1/2 pt-3 transition duration-200 ${
+                  ind ? "visible translate-y-0 opacity-100" : "invisible translate-y-2 opacity-0"
+                }`}
+              >
+                <ul className="pane overflow-hidden bg-ink-2/95 p-2">
+                  {INDUSTRIES.map((i, idx) => (
+                    <li key={i.slug}>
+                      <Link
+                        href={`/${i.slug}`}
+                        onClick={() => setInd(false)}
+                        className="group flex items-center justify-between rounded-xl px-4 py-3 transition hover:bg-white/5"
+                      >
+                        <span>
+                          <span className="mono-label mr-3 text-mint/70">0{idx + 1}</span>
+                          <span className="text-[14.5px]">{i.name}</span>
+                        </span>
+                        <span className="text-mint opacity-0 transition group-hover:translate-x-0.5 group-hover:opacity-100">→</span>
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
             </div>
           </nav>
 
@@ -129,14 +127,14 @@ export function Header() {
               </button>
             </div>
             <nav className="container-x mt-10 flex flex-1 flex-col gap-1 overflow-y-auto pb-10">
-              {NAV.map((n, i) => (
+              {LINKS.map((n, i) => (
                 <motion.div key={n.href} initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.15 + i * 0.05 }}>
                   <Link href={n.href} onClick={() => setOpen(false)} className="block py-2 font-display text-4xl tracking-tight">
                     {n.label}
                   </Link>
                 </motion.div>
               ))}
-              <p className="mono-label mt-8 mb-2">Industries</p>
+              <p className="mono-label mt-8 mb-2">Solutions</p>
               {INDUSTRIES.map((i) => (
                 <Link key={i.slug} href={`/${i.slug}`} onClick={() => setOpen(false)} className="py-2 text-lg text-paper/80">
                   {i.name}

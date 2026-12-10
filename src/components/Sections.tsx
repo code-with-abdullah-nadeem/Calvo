@@ -369,10 +369,13 @@ export function Results({ heading = "Proven with accounting firms.", showCopy = 
         {showCopy && (
           <Reveal delay={0.1} className="mt-10 flex flex-col justify-between gap-6 border-t border-line pt-8 md:flex-row md:items-center">
             <p className="max-w-2xl text-lg text-paper/60">
-              Accounting firms are where Calvo has the deepest track record and the numbers to show for it. The same agent also answers for restaurants, cafes, and service businesses — rebuilt around each one.
+              Accounting firms are where Calvo has the deepest track record and the numbers to show for it. The same agent also answers for{" "}
+              <Link href="/for-restaurants" className="text-mint underline-offset-4 hover:underline">restaurants</Link>,{" "}
+              <Link href="/for-cafes" className="text-mint underline-offset-4 hover:underline">cafes</Link>, and{" "}
+              <Link href="/for-businesses" className="text-mint underline-offset-4 hover:underline">service businesses</Link> — rebuilt around each one.
             </p>
             <Link href="/for-cpa-firms" className="btn-ghost shrink-0">
-              Read the CPA firm breakdown →
+              AI receptionist for CPA firms →
             </Link>
           </Reveal>
         )}

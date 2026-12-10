@@ -101,12 +101,14 @@ for (const v of VERTICALS) {
 }
 
 // 4. internal links per page
-console.log("\n== Internal links per page (unique hrefs) ==");
+console.log("\n== Internal links per page ==");
 for (const [path, html] of Object.entries(pages)) {
-  const hrefs = new Set(
-    [...html.matchAll(/<a[^>]+href="([^"]+)"/g)].map((m) => m[1]).filter((h) => h.startsWith("/") || h.startsWith(SITE)).map((h) => h.replace(SITE, "") || "/"),
-  );
-  console.log(`${path.padEnd(28)} ${hrefs.size}`);
+  const all = [...html.matchAll(/<a[^>]+href="([^"]+)"/g)]
+    .map((m) => m[1])
+    .filter((h) => h.startsWith("/") || h.startsWith("#") || h.startsWith(SITE))
+    .map((h) => (h.startsWith("#") ? path + h : h.replace(SITE, "") || "/"));
+  const distinctPages = new Set(all.map((h) => h.split("#")[0] || "/"));
+  console.log(`${path.padEnd(28)} total=${String(all.length).padEnd(4)} distinct pages linked=${distinctPages.size}`);
 }
 
 // 5. homepage figures + marquee copies
