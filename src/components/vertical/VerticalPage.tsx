@@ -6,20 +6,14 @@ import { CallTypes, CostTeaser, Decide, Problems, Related, SampleCalls, Vertical
 import { BookDemo, Faq, Results } from "@/components/Sections";
 import { INDUSTRIES, SITE } from "@/lib/site";
 
-export function generateStaticParams() {
-  return INDUSTRIES.map((i) => ({ industry: i.slug }));
-}
-
-export async function generateMetadata({ params }: { params: Promise<{ industry: string }> }): Promise<Metadata> {
-  const { industry } = await params;
-  const i = INDUSTRIES.find((x) => x.slug === industry);
+export function verticalMetadata(slug: string): Metadata {
+  const i = INDUSTRIES.find((x) => x.slug === slug);
   if (!i) return {};
   return pageMeta({ title: i.metaTitle, description: i.metaDescription, path: `/${i.slug}`, ownImage: true });
 }
 
-export default async function IndustryPage({ params }: { params: Promise<{ industry: string }> }) {
-  const { industry } = await params;
-  const i = INDUSTRIES.find((x) => x.slug === industry);
+export function VerticalPage({ slug }: { slug: string }) {
+  const i = INDUSTRIES.find((x) => x.slug === slug);
   if (!i) notFound();
 
   const url = `${SITE.url}/${i.slug}`;
