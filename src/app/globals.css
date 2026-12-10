@@ -122,6 +122,18 @@ body::after {
   color: transparent;
 }
 
+.hero-word {
+  animation: hero-rise 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes hero-rise {
+  from {
+    transform: translateY(105%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
 .wave-bar {
   transform-origin: center;
   animation: wave 900ms ease-in-out infinite alternate;

@@ -4,7 +4,6 @@ import Link from "next/link";
 import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
 import { useRef } from "react";
 import { LiveConsole } from "./LiveConsole";
-import { WordsRise } from "./Reveal";
 import type { Line } from "@/lib/site";
 
 export function Hero({
@@ -59,8 +58,8 @@ export function Hero({
             {eyebrow}
           </motion.p>
           <h1 className="h-display mt-6 text-[clamp(3rem,6.2vw,5.6rem)]">
-            <WordsRise text={title} />{" "}
-            <WordsRise text={accent} className="text-gradient italic" delay={title.split(" ").length * 0.06} />
+            <CssWords text={title} />{" "}
+            <CssWords text={accent} className="text-gradient italic" start={title.split(" ").length} />
           </h1>
           <motion.p
             initial={{ opacity: 0, y: 14 }}
@@ -122,5 +121,22 @@ export function Hero({
         <span className="mono-label">Scroll</span>
       </div>
     </section>
+  );
+}
+
+/** Headline words that rise with CSS only, so the h1 paints before hydration. */
+function CssWords({ text, className = "", start = 0 }: { text: string; className?: string; start?: number }) {
+  const words = text.split(" ");
+  return (
+    <span className={className}>
+      {words.map((w, i) => (
+        <span key={i} className="inline-block overflow-hidden pb-[0.08em] align-bottom">
+          <span className="hero-word inline-block" style={{ animationDelay: `${(start + i) * 60}ms` }}>
+            {w}
+            {i < words.length - 1 ? " " : ""}
+          </span>
+        </span>
+      ))}
+    </span>
   );
 }
