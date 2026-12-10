@@ -15,8 +15,8 @@
   --color-coral: #e0745e;
 
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-inter-tight), var(--font-inter), ui-sans-serif, sans-serif;
-  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
+  --font-display: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
 
   --animate-marquee: marquee 40s linear infinite;
   --animate-pulse-ring: pulse-ring 2.4s cubic-bezier(0.2, 0.6, 0.3, 1) infinite;
@@ -122,6 +122,19 @@ body::after {
   color: transparent;
 }
 
+.hero-fade {
+  animation: hero-fade 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes hero-fade {
+  from {
+    opacity: 0.001;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
 .hero-word {
   animation: hero-rise 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
 }

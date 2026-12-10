@@ -1,6 +1,6 @@
 "use client";
 
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { AnimatePresence, m, useReducedMotion } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 import type { Line } from "@/lib/site";
 
@@ -139,7 +139,7 @@ export function LiveConsole({
                     <span className="mono-label text-paper/50">Line {i + 1}</span>
                   </span>
                   <AnimatePresence mode="wait">
-                    <motion.span
+                    <m.span
                       key={stage}
                       initial={{ opacity: 0, y: 6 }}
                       animate={{ opacity: 1, y: 0 }}
@@ -147,7 +147,7 @@ export function LiveConsole({
                       className="text-[13px] text-paper/90"
                     >
                       {stage}
-                    </motion.span>
+                    </m.span>
                   </AnimatePresence>
                   <span className="font-mono text-[12px] text-mute tabular-nums">{fmt(secs)}</span>
                 </li>
@@ -176,7 +176,7 @@ export function LiveConsole({
               const text = i < shown ? l.text : typed;
               const isCalvo = l.who === "Calvo";
               return (
-                <motion.li
+                <m.li
                   key={i}
                   initial={{ opacity: 0, y: 8 }}
                   animate={{ opacity: 1, y: 0 }}
@@ -191,7 +191,7 @@ export function LiveConsole({
                     {text}
                     {i === shown && <span className="ml-0.5 inline-block h-3.5 w-[2px] translate-y-0.5 animate-blink bg-mint" />}
                   </span>
-                </motion.li>
+                </m.li>
               );
             })}
           </ol>

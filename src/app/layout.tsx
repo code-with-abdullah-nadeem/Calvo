@@ -1,15 +1,14 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, Inter_Tight, JetBrains_Mono } from "next/font/google";
+import { Inter } from "next/font/google";
 import "./globals.css";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { Assistant } from "@/components/Assistant";
 import { ScrollReset } from "@/components/ScrollReset";
+import { MotionProvider } from "@/components/MotionProvider";
 import { SITE } from "@/lib/site";
 
 const inter = Inter({ variable: "--font-inter", subsets: ["latin"], display: "swap" });
-const interTight = Inter_Tight({ variable: "--font-inter-tight", subsets: ["latin"], display: "swap" });
-const jetbrains = JetBrains_Mono({ variable: "--font-jetbrains", subsets: ["latin"], display: "swap" });
 
 const description =
   "An AI receptionist that answers, qualifies and routes every call 24/7, trained on how your business runs. One CPA firm cut missed calls from 32% to 5%.";
@@ -57,7 +56,7 @@ const jsonLd = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" data-scroll-behavior="smooth" className={`${inter.variable} ${interTight.variable} ${jetbrains.variable}`}>
+    <html lang="en" data-scroll-behavior="smooth" className={inter.variable}>
       <body className="min-h-screen overflow-x-clip">
         <a
           href="#main"
@@ -66,10 +65,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           Skip to main content
         </a>
         <ScrollReset />
-        <Header />
-        <main id="main">{children}</main>
-        <Footer />
-        <Assistant />
+        <MotionProvider>
+          <Header />
+          <main id="main">{children}</main>
+          <Footer />
+          <Assistant />
+        </MotionProvider>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       </body>
     </html>

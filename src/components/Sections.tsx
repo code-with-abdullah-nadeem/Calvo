@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { AnimatePresence, motion, useMotionValueEvent, useReducedMotion, useScroll, useTransform } from "motion/react";
+import { AnimatePresence, m, useMotionValueEvent, useReducedMotion, useScroll, useTransform } from "motion/react";
 import { useRef, useState } from "react";
 import { CountUp, Reveal, WordsRise } from "./Reveal";
 import { Waveform } from "./LiveConsole";
@@ -100,7 +100,7 @@ export function HowItWorks() {
         </div>
         <div ref={ref} className="relative">
           <div className="absolute top-2 bottom-2 left-[27px] w-px bg-line">
-            <motion.div style={{ height: h }} className="w-px bg-gradient-to-b from-mint to-forest shadow-[0_0_12px_var(--color-mint)]" />
+            <m.div style={{ height: h }} className="w-px bg-gradient-to-b from-mint to-forest shadow-[0_0_12px_var(--color-mint)]" />
           </div>
           <ol className="space-y-6">
             {STEPS.map((s, i) => (
@@ -182,7 +182,7 @@ export function Features() {
               <MiniHead label="Agent configuration" />
               <ul className="grid gap-2 sm:grid-cols-2">
                 {config.map((c, i) => (
-                  <motion.li
+                  <m.li
                     key={c}
                     initial={{ opacity: 0, x: -10 }}
                     whileInView={{ opacity: 1, x: 0 }}
@@ -197,7 +197,7 @@ export function Features() {
                       </svg>
                       TRAINED
                     </span>
-                  </motion.li>
+                  </m.li>
                 ))}
               </ul>
             </div>
@@ -340,7 +340,7 @@ export function Results({ heading = "Proven with accounting firms.", showCopy = 
                 <div key={b.label} className="flex items-center gap-4">
                   <span className="mono-label w-14">{b.label}</span>
                   <div className="h-3 flex-1 overflow-hidden rounded-full bg-white/5">
-                    <motion.div
+                    <m.div
                       initial={{ width: 0 }}
                       whileInView={{ width: `${(b.w / 32) * 100}%` }}
                       viewport={{ once: true }}
@@ -414,7 +414,7 @@ export function Calculator() {
           <div className="mt-8 rounded-2xl border border-mint/25 bg-mint/[0.06] p-6">
             <p className="mono-label text-mint">Estimated revenue left unanswered / month</p>
             <AnimatePresence mode="popLayout">
-              <motion.p
+              <m.p
                 key={monthly}
                 initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -423,7 +423,7 @@ export function Calculator() {
                 className="mt-2 font-display text-[clamp(2.6rem,6vw,4.2rem)] leading-none font-medium tracking-tight tabular-nums"
               >
                 ${monthly.toLocaleString()}
-              </motion.p>
+              </m.p>
             </AnimatePresence>
             <p className="mt-3 text-[13px] text-mute">Missed calls × 4.33 weeks × conversion × customer value.</p>
           </div>
@@ -508,7 +508,7 @@ export function Pricing({ variant = "home" }: { variant?: "home" | "full" }) {
                   onClick={() => setMode(k)}
                   className={`relative z-10 rounded-full px-5 py-2.5 text-[14px] font-medium transition sm:px-7 ${mode === k ? "text-ink" : "text-paper/70 hover:text-paper"}`}
                 >
-                  {mode === k && <motion.span layoutId="pricing-pill" className="absolute inset-0 -z-10 rounded-full bg-mint" transition={{ type: "spring", bounce: 0.2, duration: 0.5 }} />}
+                  <span aria-hidden="true" className={`absolute inset-0 -z-10 rounded-full bg-mint transition duration-300 ${mode === k ? "scale-100 opacity-100" : "scale-90 opacity-0"}`} />
                   {l}
                 </button>
               ))}
@@ -524,7 +524,7 @@ export function Pricing({ variant = "home" }: { variant?: "home" | "full" }) {
         <div className="mt-12 grid gap-4 lg:grid-cols-3">
           <AnimatePresence mode="popLayout">
             {plans.map((p, i) => (
-              <motion.div
+              <m.div
                 key={mode + p.name}
                 initial={{ opacity: 0, y: 24 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -532,7 +532,7 @@ export function Pricing({ variant = "home" }: { variant?: "home" | "full" }) {
                 transition={{ duration: 0.45, delay: i * 0.07, ease: [0.22, 1, 0.36, 1] }}
               >
                 <PlanCard plan={p} />
-              </motion.div>
+              </m.div>
             ))}
           </AnimatePresence>
         </div>
@@ -662,7 +662,7 @@ export function Faq({
             </p>
           </Reveal>
         </div>
-        <ul className="divide-y divide-line border-y border-line">
+        <ul className="min-w-0 divide-y divide-line border-y border-line">
           {items.map((f, i) => {
             const isOpen = open === i;
             return (

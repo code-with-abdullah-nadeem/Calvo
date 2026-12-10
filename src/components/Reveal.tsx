@@ -1,6 +1,6 @@
 "use client";
 
-import { animate, motion, useInView, useReducedMotion } from "motion/react";
+import { animate, m, useInView, useReducedMotion } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 
 const ease = [0.22, 1, 0.36, 1] as const;
@@ -19,7 +19,7 @@ export function Reveal({
   as?: "div" | "li" | "section" | "span";
 }) {
   const reduce = useReducedMotion();
-  const Tag = motion[as];
+  const Tag = m[as];
   return (
     <Tag
       className={className}
@@ -43,7 +43,7 @@ export function WordsRise({ text, className, delay = 0 }: { text: string; classN
     <span ref={ref} className={className} aria-label={text} role="text">
       {words.map((w, i) => (
         <span key={i} aria-hidden="true" className="inline-block overflow-hidden pb-[0.08em] align-bottom">
-          <motion.span
+          <m.span
             className="inline-block"
             initial={reduce ? false : { y: "105%" }}
             animate={inView || reduce ? { y: "0%" } : { y: "105%" }}
@@ -51,7 +51,7 @@ export function WordsRise({ text, className, delay = 0 }: { text: string; classN
           >
             {w}
             {i < words.length - 1 ? " " : ""}
-          </motion.span>
+          </m.span>
         </span>
       ))}
     </span>

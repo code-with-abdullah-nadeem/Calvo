@@ -1,6 +1,6 @@
 "use client";
 
-import { AnimatePresence, motion } from "motion/react";
+import { AnimatePresence, m } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 import { FAQ, SITE } from "@/lib/site";
 import { LogoMark } from "./Logo";
@@ -63,7 +63,7 @@ export function Assistant() {
     <div className="fixed right-4 bottom-4 z-[70] sm:right-6 sm:bottom-6">
       <AnimatePresence>
         {open && (
-          <motion.div
+          <m.div
             initial={{ opacity: 0, y: 20, scale: 0.96 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 16, scale: 0.96 }}
@@ -101,7 +101,7 @@ export function Assistant() {
               {typing && (
                 <div className="flex gap-1 rounded-2xl rounded-bl-sm bg-white/[0.06] px-4 py-3.5 w-fit">
                   {[0, 1, 2].map((d) => (
-                    <motion.span key={d} className="size-1.5 rounded-full bg-mint" animate={{ opacity: [0.3, 1, 0.3] }} transition={{ repeat: Infinity, duration: 1, delay: d * 0.15 }} />
+                    <m.span key={d} className="size-1.5 rounded-full bg-mint" animate={{ opacity: [0.3, 1, 0.3] }} transition={{ repeat: Infinity, duration: 1, delay: d * 0.15 }} />
                   ))}
                 </div>
               )}
@@ -138,7 +138,7 @@ export function Assistant() {
                 Ask
               </button>
             </form>
-          </motion.div>
+          </m.div>
         )}
       </AnimatePresence>
 

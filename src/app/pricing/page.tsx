@@ -92,7 +92,7 @@ export default function PricingPage() {
               With Calvo, the biggest thing that changes the price is not your call volume. It is who does the work of setting the agent up and keeping it right.
             </p>
           </div>
-          <div className="space-y-12">
+          <div className="min-w-0 space-y-12">
             <Reveal>
               <h3 className="font-display text-2xl font-medium tracking-tight">AI receptionist cost on a self-configure plan</h3>
               <p className="mt-3 leading-relaxed text-paper/65">

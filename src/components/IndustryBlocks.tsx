@@ -73,7 +73,7 @@ export function CallTypes({ industry }: { industry: Industry }) {
             <WordsRise text={industry.callTypesTitle} />
           </h2>
         </div>
-        <ul className="grid gap-3 sm:grid-cols-2">
+        <ul className="grid min-w-0 gap-3 sm:grid-cols-2">
           {industry.callTypes.map((c, i) => (
             <Reveal as="li" key={c.title} delay={i * 0.04} className="rounded-2xl border border-line bg-white/[0.02] p-6">
               <span className="flex items-center gap-3">
@@ -148,7 +148,7 @@ export function Decide({ industry }: { industry: Industry }) {
             <p className="mt-6 max-w-md text-lg text-paper/60">{industry.decideIntro}</p>
           </Reveal>
         </div>
-        <ul className="space-y-3">
+        <ul className="min-w-0 space-y-3">
           {industry.decide.map((d, i) => (
             <Reveal as="li" key={d} delay={i * 0.05} className="flex gap-4 rounded-2xl border border-line bg-ink/60 p-5">
               <span className="font-mono text-[12px] text-mint">0{i + 1}</span>

@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { AnimatePresence, motion } from "motion/react";
+import { AnimatePresence, m } from "motion/react";
 import { Logo } from "./Logo";
 import { INDUSTRIES, NAV, SITE } from "@/lib/site";
 import { publishedPosts } from "@/lib/posts";
@@ -106,7 +106,7 @@ export function Header() {
 
       <AnimatePresence>
         {open && (
-          <motion.div
+          <m.div
             initial={{ clipPath: "circle(0% at 100% 0%)" }}
             animate={{ clipPath: "circle(150% at 100% 0%)" }}
             exit={{ clipPath: "circle(0% at 100% 0%)" }}
@@ -128,11 +128,11 @@ export function Header() {
             </div>
             <nav className="container-x mt-10 flex flex-1 flex-col gap-1 overflow-y-auto pb-10">
               {LINKS.map((n, i) => (
-                <motion.div key={n.href} initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.15 + i * 0.05 }}>
+                <m.div key={n.href} initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.15 + i * 0.05 }}>
                   <Link href={n.href} onClick={() => setOpen(false)} className="block py-2 font-display text-4xl tracking-tight">
                     {n.label}
                   </Link>
-                </motion.div>
+                </m.div>
               ))}
               <p className="mono-label mt-8 mb-2">Solutions</p>
               {INDUSTRIES.map((i) => (
@@ -149,7 +149,7 @@ export function Header() {
                 </Link>
               </div>
             </nav>
-          </motion.div>
+          </m.div>
         )}
       </AnimatePresence>
     </header>
