@@ -1,7 +1,8 @@
 import { NextResponse, type NextRequest } from "next/server";
 import slugs from "@/lib/blog-slugs.json";
 
-const known = new Set<string>(slugs);
+// Other routes that live directly under /blog/.
+const known = new Set<string>([...slugs, "rss.xml"]);
 
 /**
  * With Cache Components a missing /blog/<slug> would stream a 200 + noindex.
