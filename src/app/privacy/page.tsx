@@ -19,7 +19,7 @@ export default function Privacy() {
         {
           h: "Who we are",
           p: [
-            "Calvo builds and operates custom-trained AI voice agents that answer, qualify, and route inbound calls for businesses. Calvo was formerly known as Digivixo.",
+            "Calvo builds and operates custom-trained AI voice agents that answer, qualify, and route inbound calls for businesses.",
             "For information collected through our own website and sales process, Calvo is the data controller. For call data processed on behalf of a client whose phone line we answer, Calvo acts as a processor and that client is the controller.",
           ],
         },

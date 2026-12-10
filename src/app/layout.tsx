@@ -51,7 +51,6 @@ const jsonLd = {
       "@type": "Organization",
       "@id": `${SITE.url}/#org`,
       name: "Calvo",
-      alternateName: "Digivixo",
       url: SITE.url,
       logo: `${SITE.url}/icon.svg`,
       telephone: "+1-480-480-6524",
