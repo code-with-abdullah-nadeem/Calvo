@@ -46,26 +46,13 @@ export const viewport: Viewport = {
 
 const jsonLd = {
   "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "Organization",
-      "@id": `${SITE.url}/#org`,
-      name: "Calvo",
-      url: SITE.url,
-      logo: `${SITE.url}/icon.svg`,
-      telephone: "+1-480-480-6524",
-      contactPoint: [
-        { "@type": "ContactPoint", telephone: "+1-480-480-6524", contactType: "sales", availableLanguage: "en" },
-      ],
-    },
-    {
-      "@type": "Service",
-      name: "AI Receptionist",
-      serviceType: "AI receptionist and 24/7 answering service",
-      provider: { "@id": `${SITE.url}/#org` },
-      areaServed: "US",
-    },
-  ],
+  "@type": "Organization",
+  "@id": `${SITE.url}/#org`,
+  name: "Calvo",
+  url: SITE.url,
+  logo: `${SITE.url}/logo.png`,
+  telephone: "+1-480-480-6524",
+  contactPoint: [{ "@type": "ContactPoint", telephone: "+1-480-480-6524", contactType: "sales", availableLanguage: "English" }],
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

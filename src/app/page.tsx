@@ -1,11 +1,33 @@
 import { Hero } from "@/components/Hero";
 import { BookDemo, Calculator, Faq, Features, HowItWorks, IndustriesGrid, Marquee, MissedCalls, Pricing, Results } from "@/components/Sections";
-import { FAQ, HOME_TRANSCRIPT } from "@/lib/site";
+import { FAQ, HOME_TRANSCRIPT, SITE } from "@/lib/site";
 
-const faqLd = {
+const homeLd = {
   "@context": "https://schema.org",
-  "@type": "FAQPage",
-  mainEntity: FAQ.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": `${SITE.url}/#website`,
+      name: "Calvo",
+      url: SITE.url,
+      publisher: { "@id": `${SITE.url}/#org` },
+      inLanguage: "en-US",
+    },
+    {
+      "@type": "Service",
+      "@id": `${SITE.url}/#service`,
+      name: "Calvo AI receptionist",
+      serviceType: "AI receptionist and 24/7 answering service",
+      description: "An AI receptionist that answers, qualifies and routes inbound calls 24/7, custom-trained on how each business runs.",
+      url: SITE.url,
+      provider: { "@id": `${SITE.url}/#org` },
+      areaServed: { "@type": "Country", name: "United States" },
+    },
+    {
+      "@type": "FAQPage",
+      mainEntity: FAQ.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+    },
+  ],
 };
 
 export default function Home() {
@@ -29,7 +51,7 @@ export default function Home() {
       <Pricing />
       <Faq />
       <BookDemo />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(homeLd) }} />
     </>
   );
 }
