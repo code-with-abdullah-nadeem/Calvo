@@ -1,14 +1,10 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/meta";
 import { LegalPage } from "@/components/LegalPage";
 
 const description = "How Calvo collects, uses, stores, and shares information, including call recordings and transcripts handled by our AI calling agents.";
 
-export const metadata: Metadata = {
-  title: "Privacy Policy — Calvo",
-  description,
-  alternates: { canonical: "/privacy" },
-  openGraph: { title: "Privacy Policy — Calvo", description, url: "/privacy" },
-};
+export const metadata: Metadata = pageMeta({ title: "Privacy Policy — Calvo", description, path: "/privacy" });
 
 export default function Privacy() {
   return (

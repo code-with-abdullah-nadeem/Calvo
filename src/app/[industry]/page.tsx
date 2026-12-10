@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/meta";
 import { notFound } from "next/navigation";
 import { Hero } from "@/components/Hero";
 import { CallTypes, CostTeaser, Decide, Problems, Related, SampleCalls, VerticalSteps } from "@/components/IndustryBlocks";
@@ -13,13 +14,7 @@ export async function generateMetadata({ params }: { params: Promise<{ industry:
   const { industry } = await params;
   const i = INDUSTRIES.find((x) => x.slug === industry);
   if (!i) return {};
-  return {
-    title: i.metaTitle,
-    description: i.metaDescription,
-    alternates: { canonical: `/${i.slug}` },
-    openGraph: { title: i.metaTitle, description: i.metaDescription, url: `/${i.slug}` },
-    twitter: { title: i.metaTitle, description: i.metaDescription },
-  };
+  return pageMeta({ title: i.metaTitle, description: i.metaDescription, path: `/${i.slug}`, ownImage: true });
 }
 
 export default async function IndustryPage({ params }: { params: Promise<{ industry: string }> }) {

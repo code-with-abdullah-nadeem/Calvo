@@ -1,6 +1,6 @@
 "use client";
 
-import { motion, useInView, useMotionValue, useSpring, useReducedMotion } from "motion/react";
+import { animate, motion, useInView, useReducedMotion } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 
 const ease = [0.22, 1, 0.36, 1] as const;
@@ -58,6 +58,11 @@ export function WordsRise({ text, className, delay = 0 }: { text: string; classN
   );
 }
 
+/**
+ * Number that counts up when scrolled into view.
+ * The server HTML always holds the final value (for crawlers and no-JS readers);
+ * the count-up only runs after hydration, and never with reduced motion.
+ */
 export function CountUp({
   to,
   from = 0,
@@ -74,19 +79,31 @@ export function CountUp({
   className?: string;
 }) {
   const ref = useRef<HTMLSpanElement>(null);
+  const reduce = useReducedMotion();
   const inView = useInView(ref, { once: true, margin: "-80px" });
-  const mv = useMotionValue(from);
-  const spring = useSpring(mv, { duration: duration * 1000, bounce: 0 });
-  const [val, setVal] = useState(from);
+  const [val, setVal] = useState(to);
+  const armed = useRef(false);
+
+  // After hydration, if the number is still below the fold, reset it so it can count up.
   useEffect(() => {
-    if (inView) mv.set(to);
-  }, [inView, mv, to]);
-  useEffect(() => spring.on("change", (v) => setVal(Math.round(v))), [spring]);
+    if (reduce || !ref.current) return;
+    const r = ref.current.getBoundingClientRect();
+    if (r.top > window.innerHeight) {
+      armed.current = true;
+      setVal(from);
+    }
+  }, [from, reduce]);
+
+  useEffect(() => {
+    if (!inView || !armed.current) return;
+    armed.current = false;
+    const controls = animate(from, to, { duration, ease: [0.22, 1, 0.36, 1], onUpdate: (v) => setVal(Math.round(v)) });
+    return () => controls.stop();
+  }, [inView, from, to, duration]);
+
   return (
     <span ref={ref} className={className}>
-      {prefix}
-      {val}
-      {suffix}
+      {`${prefix}${val}${suffix}`}
     </span>
   );
 }

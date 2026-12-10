@@ -1,14 +1,10 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/meta";
 import { LegalPage } from "@/components/LegalPage";
 
 const description = "The terms that govern use of the Calvo website and the AI calling agents Calvo builds and operates for its clients.";
 
-export const metadata: Metadata = {
-  title: "Terms of Service — Calvo",
-  description,
-  alternates: { canonical: "/terms" },
-  openGraph: { title: "Terms of Service — Calvo", description, url: "/terms" },
-};
+export const metadata: Metadata = pageMeta({ title: "Terms of Service — Calvo", description, path: "/terms" });
 
 export default function Terms() {
   return (

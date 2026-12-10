@@ -279,20 +279,24 @@ export function Features() {
 /* ───────────────────────── Marquee ───────────────────────── */
 
 export function Marquee() {
-  const items = [...MARQUEE, ...MARQUEE];
+  const track = (hidden: boolean) => (
+    <ul className="flex shrink-0" aria-hidden={hidden || undefined}>
+      {MARQUEE.map((m, i) => (
+        <li
+          key={i}
+          className="flex items-center gap-8 pr-8 font-display text-2xl font-medium tracking-tight whitespace-nowrap sm:text-3xl"
+        >
+          {m}
+          <span className="inline-block size-3 rotate-45 bg-forest" />
+        </li>
+      ))}
+    </ul>
+  );
   return (
-    <div className="relative overflow-hidden border-y border-line bg-mint py-5 text-ink" aria-label={MARQUEE.join(", ")}>
-      <div className="flex w-max animate-marquee" aria-hidden="true">
-        {[0, 1].map((k) => (
-          <div key={k} className="flex shrink-0">
-            {items.map((m, i) => (
-              <span key={i} className="flex items-center gap-8 pr-8 font-display text-2xl font-medium tracking-tight whitespace-nowrap sm:text-3xl">
-                {m}
-                <span className="inline-block size-3 rotate-45 bg-forest" />
-              </span>
-            ))}
-          </div>
-        ))}
+    <div className="relative overflow-hidden border-y border-line bg-mint py-5 text-ink">
+      <div className="flex w-max animate-marquee">
+        {track(false)}
+        {track(true)}
       </div>
     </div>
   );

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/meta";
 import Link from "next/link";
 import { BookDemo, Faq, Pricing } from "@/components/Sections";
 import { Reveal } from "@/components/Reveal";
@@ -8,13 +9,7 @@ const title = "Calvo Pricing: AI Receptionist & Answering Service Cost";
 const description =
   "AI receptionist cost, plan by plan: self-configure plans from $100/month or managed plans from $1,000/month with a 30-day pilot. See what each plan includes.";
 
-export const metadata: Metadata = {
-  title,
-  description,
-  alternates: { canonical: "/pricing" },
-  openGraph: { title, description, url: "/pricing" },
-  twitter: { title, description },
-};
+export const metadata: Metadata = pageMeta({ title, description, path: "/pricing", ownImage: true });
 
 const pricingFaq = PRICING_FAQ_QUESTIONS.map((q) => FAQ.find((f) => f.q === q)!).filter(Boolean);
 
