@@ -78,18 +78,15 @@ body::after {
 @utility container-x {
   @apply mx-auto w-full max-w-[1320px] px-5 sm:px-8;
 }
+/* Section kicker: quiet, sentence case. */
 @utility eyebrow {
-  @apply inline-flex items-center gap-2 font-mono text-[11px] tracking-[0.18em] text-mint uppercase;
-  &::before {
-    content: "";
-    @apply size-1.5 rounded-full bg-mint shadow-[0_0_12px_var(--color-mint)];
-  }
+  @apply inline-block text-[14px] font-medium tracking-[-0.005em] text-mint;
 }
 @utility h-display {
-  @apply font-display font-medium tracking-[-0.045em] leading-[0.95];
+  @apply font-display font-medium tracking-[-0.04em] leading-[1.02];
 }
 @utility h-section {
-  @apply font-display text-[clamp(2.4rem,5.6vw,5rem)] font-medium tracking-[-0.04em] leading-[0.98];
+  @apply font-display text-[clamp(2.1rem,4.6vw,4.1rem)] font-medium tracking-[-0.035em] leading-[1.06] text-balance;
 }
 @utility pane {
   @apply rounded-2xl border border-line bg-white/[0.025] backdrop-blur-xl;
@@ -106,8 +103,9 @@ body::after {
 @utility btn-ghost {
   @apply relative inline-flex items-center justify-center gap-2 rounded-full px-6 py-3.5 text-[15px] font-medium transition-all duration-300 outline-none focus-visible:ring-2 focus-visible:ring-mint focus-visible:ring-offset-2 focus-visible:ring-offset-ink border border-line-2 text-paper hover:border-mint/60 hover:bg-white/[0.04];
 }
+/* Small UI label (dashboard mockups, stats). Sentence case. */
 @utility mono-label {
-  @apply font-mono text-[10.5px] tracking-[0.14em] uppercase text-mute;
+  @apply text-[12px] font-medium text-mute;
 }
 @utility grid-bg {
   background-image:
@@ -115,36 +113,15 @@ body::after {
     linear-gradient(to bottom, rgb(255 255 255 / 0.04) 1px, transparent 1px);
   background-size: 64px 64px;
 }
+/* Kept for compatibility: headlines no longer accent single phrases. */
 @utility text-gradient {
-  background: linear-gradient(100deg, var(--color-paper) 10%, var(--color-mint-2) 55%, var(--color-mint) 90%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  color: inherit;
 }
 
-.hero-fade {
-  animation: hero-fade 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-@keyframes hero-fade {
-  from {
-    opacity: 0.001;
-    transform: translateY(14px);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
+/* Hero text renders complete on first paint (no entrance animation that can stall half-way). */
+.hero-fade,
 .hero-word {
-  animation: hero-rise 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-@keyframes hero-rise {
-  from {
-    transform: translateY(105%);
-  }
-  to {
-    transform: translateY(0);
-  }
+  animation: none;
 }
 
 .wave-bar {

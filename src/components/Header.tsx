@@ -29,7 +29,7 @@ export function Header() {
       <div className="container-x pt-3">
         <div
           className={`flex items-center justify-between gap-4 rounded-full border px-3 py-2 pl-5 transition-all duration-500 ${
-            scrolled ? "border-line bg-ink/70 backdrop-blur-xl shadow-[0_20px_60px_-30px_rgba(0,0,0,0.9)]" : "border-transparent"
+            scrolled ? "border-line bg-ink/85 backdrop-blur-xl shadow-[0_20px_60px_-30px_rgba(0,0,0,0.9)]" : "border-transparent"
           }`}
         >
           <Link href="/" aria-label="Calvo — home" className="shrink-0">
@@ -61,7 +61,7 @@ export function Header() {
                 }`}
               >
                 <ul className="pane overflow-hidden bg-ink-2/95 p-2">
-                  {INDUSTRIES.map((i, idx) => (
+                  {INDUSTRIES.map((i) => (
                     <li key={i.slug}>
                       <Link
                         href={`/${i.slug}`}
@@ -69,10 +69,8 @@ export function Header() {
                         className="group flex items-center justify-between rounded-xl px-4 py-3 transition hover:bg-white/5"
                       >
                         <span>
-                          <span className="mono-label mr-3 text-mint/70">0{idx + 1}</span>
                           <span className="text-[14.5px]">{i.name}</span>
                         </span>
-                        <span className="text-mint opacity-0 transition group-hover:translate-x-0.5 group-hover:opacity-100">→</span>
                       </Link>
                     </li>
                   ))}
@@ -82,7 +80,7 @@ export function Header() {
           </nav>
 
           <div className="flex items-center gap-2">
-            <a href={SITE.phone.href} className="hidden rounded-full px-3 py-2 font-mono text-[13px] whitespace-nowrap text-paper/80 transition hover:text-mint md:inline-flex">
+            <a href={SITE.phone.href} className="hidden rounded-full px-3 py-2 text-[14px] tabular-nums whitespace-nowrap text-paper/80 transition hover:text-mint md:inline-flex">
               {SITE.phone.label}
             </a>
             <Link href="/#book-a-demo" className="btn-primary hidden px-5 py-2.5 text-[14px] whitespace-nowrap sm:inline-flex">

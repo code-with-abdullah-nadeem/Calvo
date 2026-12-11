@@ -27,7 +27,7 @@ export function ogImage({ eyebrow, title, footer }: { eyebrow: string; title: st
           <div style={{ fontSize: 44, fontWeight: 700, letterSpacing: -2 }}>calvo</div>
         </div>
         <div style={{ display: "flex", flexDirection: "column" }}>
-          <div style={{ fontSize: 26, color: "#87b09e", letterSpacing: 4, textTransform: "uppercase" }}>{eyebrow}</div>
+          <div style={{ fontSize: 26, color: "#87b09e", letterSpacing: 0 }}>{eyebrow}</div>
           <div style={{ fontSize: title.length > 60 ? 64 : 76, fontWeight: 700, letterSpacing: -3, lineHeight: 1.04, marginTop: 18, maxWidth: 1000 }}>{title}</div>
         </div>
         <div style={{ display: "flex", gap: 40, fontSize: 26, color: "#8b9298" }}>

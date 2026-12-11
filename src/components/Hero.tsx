@@ -55,9 +55,9 @@ export function Hero({
       <div className="container-x grid items-center gap-14 xl:grid-cols-[0.9fr_1.1fr] xl:gap-12">
         <div>
           <p className="eyebrow hero-fade">{eyebrow}</p>
-          <h1 className="h-display mt-6 text-[clamp(3rem,6.2vw,5.6rem)]">
+          <h1 className="h-display mt-6 text-[clamp(2.7rem,5.6vw,5.2rem)] text-balance">
             <CssWords text={title} />{" "}
-            <CssWords text={accent} className="text-gradient italic" start={title.split(" ").length} />
+            <CssWords text={accent} className="text-mint-2" start={title.split(" ").length} />
           </h1>
           <p className="hero-fade mt-7 max-w-xl text-[clamp(1.05rem,1.4vw,1.2rem)] leading-relaxed text-paper/65" style={{ animationDelay: "350ms" }}>
             {lede}
@@ -65,7 +65,6 @@ export function Hero({
           <div className="hero-fade mt-9 flex flex-wrap items-center gap-3" style={{ animationDelay: "450ms" }}>
             <Link href="#book-a-demo" className="btn-primary group">
               Book a demo
-              <span className="transition group-hover:translate-x-0.5">→</span>
             </Link>
             <Link href={secondaryHref} className="btn-ghost">
               See how it works
@@ -86,9 +85,6 @@ export function Hero({
         </div>
 
         <m.div
-          initial={{ opacity: 0, y: 40, rotateX: 12 }}
-          animate={{ opacity: 1, y: 0, rotateX: 0 }}
-          transition={{ duration: 1.2, delay: 0.3, ease: [0.22, 1, 0.36, 1] }}
           style={{ y: yConsole, rotateX: rot, transformPerspective: 1400 }}
           className="relative"
         >
@@ -113,11 +109,9 @@ function CssWords({ text, className = "", start = 0 }: { text: string; className
   return (
     <span className={className}>
       {words.map((w, i) => (
-        <span key={i} className="inline-block overflow-hidden pb-[0.08em] align-bottom">
-          <span className="hero-word inline-block" style={{ animationDelay: `${(start + i) * 60}ms` }}>
-            {w}
-            {i < words.length - 1 ? " " : ""}
-          </span>
+        <span key={i} className="hero-word inline-block" style={{ animationDelay: `${(start + i) * 45}ms` }}>
+          {w}
+          {i < words.length - 1 ? " " : ""}
         </span>
       ))}
     </span>

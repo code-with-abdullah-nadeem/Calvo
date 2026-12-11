@@ -41,7 +41,7 @@ export function Waveform({ active = true, bars = 42, className = "" }: { active?
 
 export function LiveConsole({
   transcript,
-  callLabel = "Inbound · first-time caller",
+  callLabel = "First-time caller",
   calls = 4,
 }: {
   transcript: Line[];
@@ -138,7 +138,7 @@ export function LiveConsole({
                     </span>
                     <span className="mono-label text-paper/50">Line {i + 1}</span>
                   </span>
-                  <AnimatePresence mode="wait">
+                  <AnimatePresence mode="wait" initial={false}>
                     <m.span
                       key={stage}
                       initial={{ opacity: 0, y: 6 }}
@@ -156,7 +156,7 @@ export function LiveConsole({
           </ul>
           <div className="mt-5 rounded-lg border border-line bg-white/[0.02] px-3 py-2">
             <div className="flex items-center justify-between">
-              <span className="mono-label">Line 1 · audio</span>
+              <span className="mono-label">Line 1 audio</span>
               <span className="mono-label text-mint">{speaking ? `${speaking} speaking` : "Listening"}</span>
             </div>
             <Waveform active={!!speaking} className="mt-1" />
@@ -169,7 +169,7 @@ export function LiveConsole({
             <p className="mono-label text-paper/70">Live transcript</p>
             <p className="mono-label text-right">{callLabel}</p>
           </div>
-          <ol ref={boxRef} className="mt-4 h-[240px] space-y-3 @[600px]:h-[300px] overflow-hidden" aria-label="Example call transcript">
+          <ol ref={boxRef} className="mt-4 flex h-[240px] flex-col justify-end gap-3 overflow-hidden [mask-image:linear-gradient(to_bottom,transparent,black_18%)] @[600px]:h-[300px]" aria-label="Example call transcript">
             {transcript.map((l, i) => {
               const visible = i < shown || (i === shown && typed);
               if (!visible) return null;

@@ -146,7 +146,8 @@ export function Assistant() {
         type="button"
         onClick={() => setOpen((o) => !o)}
         aria-expanded={open}
-        className="group flex items-center gap-2.5 rounded-full border border-mint/30 bg-ink-2/90 py-2 pr-5 pl-2 shadow-[0_20px_50px_-20px_rgba(0,0,0,0.9)] backdrop-blur-xl transition hover:border-mint/60"
+        aria-label={open ? "Close questions" : "Questions? Ask the Calvo assistant"}
+        className="group flex items-center gap-2.5 rounded-full border border-mint/30 bg-ink-2/90 p-2 sm:pr-5 shadow-[0_20px_50px_-20px_rgba(0,0,0,0.9)] backdrop-blur-xl transition hover:border-mint/60"
       >
         <span className="relative grid size-9 place-items-center rounded-full bg-mint text-ink">
           <span className="absolute inset-0 animate-ping rounded-full bg-mint/40 [animation-duration:2.5s]" />
@@ -154,7 +155,7 @@ export function Assistant() {
             <path d="M4 5h16v11H9l-5 4V5Z" fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" />
           </svg>
         </span>
-        <span className="text-[14px] font-medium">{open ? "Close" : "Questions?"}</span>
+        <span className="hidden text-[14px] font-medium sm:inline">{open ? "Close" : "Questions?"}</span>
       </button>
     </div>
   );

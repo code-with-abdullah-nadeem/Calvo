@@ -24,7 +24,7 @@ export default function BlogIndex() {
     <section className="container-x min-h-[70vh] pt-36 pb-24">
       <p className="eyebrow">Blog</p>
       <h1 className="h-display mt-6 max-w-5xl text-[clamp(2.8rem,6vw,5.2rem)]">
-        Guides for businesses <span className="text-gradient italic">that run on the phone.</span>
+        Guides for businesses that run on the phone.
       </h1>
       <p className="mt-6 max-w-2xl text-lg text-paper/60">{description}</p>
 

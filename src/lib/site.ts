@@ -86,7 +86,7 @@ export const MANAGED_PLANS: Plan[] = [
     features: ["30-day risk-free pilot", "Full refund guarantee", "24/7 AI coverage", "Custom agent training", "Real-time CRM sync"],
     cta: { label: "Start with a pilot", href: "#book-a-demo" },
     badge: "Best for first-timers",
-    footnote: "30-day pilot · Full refund if no measurable improvement",
+    footnote: "30-day pilot with a full refund if there is no measurable improvement",
   },
   {
     name: "Standard",
@@ -103,7 +103,7 @@ export const MANAGED_PLANS: Plan[] = [
     minutes: "8,150",
     features: ["Everything in Standard", "Priority support", "Spike season ready", "Rotate back anytime"],
     cta: { label: "Book a demo", href: "#book-a-demo" },
-    badge: "★ Peak season · Most popular",
+    badge: "Most popular for peak season",
     highlight: true,
   },
 ];

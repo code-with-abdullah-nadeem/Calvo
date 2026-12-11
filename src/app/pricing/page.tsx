@@ -73,7 +73,7 @@ export default function PricingPage() {
         <div className="container-x text-center">
           <p className="eyebrow">Pricing</p>
           <h1 className="h-display mx-auto mt-6 max-w-5xl text-[clamp(2.8rem,6.4vw,5.6rem)]">
-            AI receptionist pricing, <span className="text-gradient italic">plan by plan.</span>
+            AI receptionist pricing, plan by plan.
           </h1>
           <p className="mx-auto mt-7 max-w-2xl text-lg leading-relaxed text-paper/65">
             Two ways to pay: set the agent up yourself from $100/month, or have us build and run it from $1,000/month. Every price below is the full monthly price for the minutes shown.
@@ -159,7 +159,7 @@ export default function PricingPage() {
                 {INDUSTRIES.map((i) => (
                   <li key={i.slug}>
                     <Link href={`/${i.slug}`} className="text-mint underline-offset-4 hover:underline">
-                      AI receptionist for {i.name.replace("General ", "").toLowerCase().replace("cpa", "CPA")} →
+                      AI receptionist for {i.name.replace("General ", "").toLowerCase().replace("cpa", "CPA")}
                     </Link>
                   </li>
                 ))}

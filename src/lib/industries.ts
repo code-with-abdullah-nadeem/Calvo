@@ -47,7 +47,7 @@ export const INDUSTRIES: Industry[] = [
     metaDescription:
       "AI answering service for accounting firms. Handle tax season call volume without adding front desk staff, trained on your services, deadlines and clients.",
     serviceType: "AI receptionist and answering service for CPA and accounting firms",
-    callLabel: "Inbound · tax season",
+    callLabel: "Tax season",
     transcript: [
       { who: "Caller", text: "Hi, I'm calling about my filing extension." },
       { who: "Calvo", text: "I can help with that. Are you an existing client of the firm?" },
@@ -101,7 +101,7 @@ export const INDUSTRIES: Industry[] = [
     ],
     sampleCalls: [
       {
-        label: "Existing client · extension",
+        label: "Existing client asking about an extension",
         lines: [
           { who: "Caller", text: "Hi, I'm calling about my filing extension." },
           { who: "Calvo", text: "I can help with that. Are you an existing client of the firm?" },
@@ -111,7 +111,7 @@ export const INDUSTRIES: Industry[] = [
         note: "The agent confirms the caller is a client before routing, so the account manager gets a logged request rather than a missed call.",
       },
       {
-        label: "New enquiry · small business owner",
+        label: "New enquiry from a small business owner",
         lines: [
           { who: "Caller", text: "Hello — I run a small landscaping company and I need someone to do my business taxes this year." },
           { who: "Calvo", text: "Thanks for calling. Is this for the business return, your personal return, or both?" },
@@ -184,7 +184,7 @@ export const INDUSTRIES: Industry[] = [
     metaDescription:
       "AI phone answering for restaurants. Calvo takes reservation and takeout calls through the dinner rush, 24/7, so your staff stay on the floor.",
     serviceType: "AI phone answering service for restaurants",
-    callLabel: "Inbound · Friday 7:42 pm",
+    callLabel: "Friday, 7:42 pm",
     transcript: [
       { who: "Caller", text: "Hi — do you have a table for four tonight, around eight?" },
       { who: "Calvo", text: "I can take that request. Can I get your name and a number in case the team needs to reach you?" },
@@ -238,7 +238,7 @@ export const INDUSTRIES: Industry[] = [
     ],
     sampleCalls: [
       {
-        label: "Reservation request · Friday night",
+        label: "Reservation request on a Friday night",
         lines: [
           { who: "Caller", text: "Hi — do you have a table for four tonight, around eight?" },
           { who: "Calvo", text: "I can take that request. Can I get your name and a number in case the team needs to reach you?" },
@@ -248,7 +248,7 @@ export const INDUSTRIES: Industry[] = [
         note: "Illustrative call with a fictional guest. The agent captures the details and hands them to your team; how they reach the host stand is agreed when we set you up.",
       },
       {
-        label: "Large party · enquiry",
+        label: "Large-party enquiry",
         lines: [
           { who: "Caller", text: "We're planning a dinner for about eighteen people next month. Do you do groups that size?" },
           { who: "Calvo", text: "Groups that size go to our manager. What date are you thinking, and what's the best number to reach you?" },
@@ -316,7 +316,7 @@ export const INDUSTRIES: Industry[] = [
     metaDescription:
       "AI phone answering for cafes. Calvo handles order, opening hours and catering enquiry calls through the morning rush, so a small team is not stuck on the phone.",
     serviceType: "AI receptionist and call answering for cafes and coffee shops",
-    callLabel: "Inbound · morning rush",
+    callLabel: "Morning rush",
     transcript: [
       { who: "Caller", text: "Hey, do you do catering for office meetings?" },
       { who: "Calvo", text: "We do. How many people are you expecting, and when is the meeting?" },
@@ -370,7 +370,7 @@ export const INDUSTRIES: Industry[] = [
     ],
     sampleCalls: [
       {
-        label: "Catering enquiry · morning rush",
+        label: "Catering enquiry during the morning rush",
         lines: [
           { who: "Caller", text: "Hey, do you do catering for office meetings?" },
           { who: "Calvo", text: "We do. How many people are you expecting, and when is the meeting?" },
@@ -380,7 +380,7 @@ export const INDUSTRIES: Industry[] = [
         note: "The agent captures the order details; the owner or manager confirms. Whether you offer catering, and what you need to quote it, is set by you.",
       },
       {
-        label: "Quick question · before opening",
+        label: "Quick question before opening",
         lines: [
           { who: "Caller", text: "Are you open yet, and do you have oat milk?" },
           { who: "Calvo", text: "We open at seven, and yes — oat milk is available on every drink." },
@@ -443,7 +443,7 @@ export const INDUSTRIES: Industry[] = [
     metaDescription:
       "A virtual receptionist that never misses a call. Calvo answers, qualifies and routes every inbound call 24/7, trained on your services, hours and pricing logic.",
     serviceType: "AI receptionist and 24/7 answering service for small and service businesses",
-    callLabel: "Inbound · after hours",
+    callLabel: "After hours",
     transcript: [
       { who: "Caller", text: "Hi, I need a quote for a job this week." },
       { who: "Calvo", text: "Happy to help. Can I get the address and a quick description of the work?" },
@@ -497,7 +497,7 @@ export const INDUSTRIES: Industry[] = [
     ],
     sampleCalls: [
       {
-        label: "Quote request · after hours",
+        label: "Quote request after hours",
         lines: [
           { who: "Caller", text: "Hi, I need a quote for a job this week." },
           { who: "Calvo", text: "Happy to help. Can I get the address and a quick description of the work?" },
@@ -507,7 +507,7 @@ export const INDUSTRIES: Industry[] = [
         note: "Illustrative call with a fictional address. The agent captures the job details; quotes come from the pricing logic you provide or from your team.",
       },
       {
-        label: "Urgent call · evening",
+        label: "Urgent call in the evening",
         lines: [
           { who: "Caller", text: "Water is coming through my ceiling right now. Can someone come out?" },
           { who: "Calvo", text: "That sounds urgent. I'm putting you through to the on-call person now — can I take your address in case we get cut off?" },

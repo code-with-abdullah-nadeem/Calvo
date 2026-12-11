@@ -29,11 +29,11 @@ export function Footer() {
         />
         <div className="md:col-span-2">
           <h2 className="mono-label mb-4">Get in touch</h2>
-          <a href={SITE.phone.href} className="block font-mono text-[14px] hover:text-mint">
+          <a href={SITE.phone.href} className="block text-[15px] tabular-nums hover:text-mint">
             {SITE.phone.label}
           </a>
           <span className="text-[12px] text-mute">Calls only</span>
-          <a href={SITE.whatsapp.href} className="mt-3 block font-mono text-[14px] hover:text-mint" target="_blank" rel="noopener noreferrer">
+          <a href={SITE.whatsapp.href} className="mt-3 block text-[15px] tabular-nums hover:text-mint" target="_blank" rel="noopener noreferrer">
             {SITE.whatsapp.label}
           </a>
           <span className="text-[12px] text-mute">WhatsApp</span>

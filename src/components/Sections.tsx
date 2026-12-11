@@ -105,11 +105,11 @@ export function HowItWorks() {
           <ol className="space-y-6">
             {STEPS.map((s, i) => (
               <Reveal as="li" key={s.title} delay={i * 0.05} className="relative pl-20">
-                <span className="absolute top-6 left-0 grid size-14 place-items-center rounded-full border border-line-2 bg-ink font-mono text-sm text-mint">
-                  0{i + 1}
+                <span className="absolute top-6 left-0 grid size-14 place-items-center rounded-full border border-line-2 bg-ink text-sm font-medium text-mint tabular-nums">
+                  {i + 1}
                 </span>
                 <div className="pane group p-7 transition duration-500 hover:border-mint/30 sm:p-9">
-                  <p className="mono-label">Step 0{i + 1}</p>
+                  <p className="mono-label">Step {i + 1}</p>
                   <h3 className="mt-3 font-display text-2xl font-medium tracking-tight sm:text-3xl">{s.title}</h3>
                   <p className="mt-3 max-w-lg leading-relaxed text-paper/60">{s.body}</p>
                 </div>
@@ -127,10 +127,6 @@ export function HowItWorks() {
 function Card({ title, body, children, className = "" }: { title: string; body: string; children: React.ReactNode; className?: string }) {
   return (
     <Reveal className={`pane group relative flex flex-col overflow-hidden p-7 transition duration-500 hover:border-mint/30 sm:p-8 ${className}`}>
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -top-24 -right-24 size-64 rounded-full bg-mint/10 opacity-0 blur-3xl transition duration-700 group-hover:opacity-100"
-      />
       <h3 className="font-display text-2xl font-medium tracking-tight">{title}</h3>
       <p className="mt-3 max-w-md leading-relaxed text-paper/60">{body}</p>
       <div className="mt-8 flex-1">{children}</div>
@@ -181,23 +177,16 @@ export function Features() {
             <div className="rounded-xl border border-line bg-ink/60 p-4">
               <MiniHead label="Agent configuration" />
               <ul className="grid gap-2 sm:grid-cols-2">
-                {config.map((c, i) => (
-                  <m.li
-                    key={c}
-                    initial={{ opacity: 0, x: -10 }}
-                    whileInView={{ opacity: 1, x: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ delay: 0.2 + i * 0.12 }}
-                    className="flex items-center justify-between rounded-lg border border-line px-3 py-2.5 text-[13.5px]"
-                  >
+                {config.map((c) => (
+                  <li key={c} className="flex items-center justify-between gap-3 rounded-lg border border-line px-3 py-2.5 text-[13.5px]">
                     {c}
-                    <span className="flex items-center gap-1.5 font-mono text-[10.5px] text-mint">
+                    <span className="flex shrink-0 items-center gap-1.5 text-[12px] font-medium text-mint">
                       <svg viewBox="0 0 12 12" className="size-3" aria-hidden="true">
                         <path d="M2 6.5 5 9l5-6" fill="none" stroke="currentColor" strokeWidth="1.6" />
                       </svg>
-                      TRAINED
+                      Trained
                     </span>
-                  </m.li>
+                  </li>
                 ))}
               </ul>
             </div>
@@ -246,14 +235,14 @@ export function Features() {
           >
             <div className="grid gap-3 sm:grid-cols-[1.3fr_1fr]">
               <div className="rounded-xl border border-line bg-ink/60 p-4">
-                <MiniHead label="Call detail · transcript" />
+                <MiniHead label="Call transcript" />
                 <p className="rounded-xl rounded-tl-sm bg-white/[0.05] px-3 py-2 text-[13px] text-paper/80">Hi — I need to talk to someone about getting set up.</p>
                 <p className="mt-2 ml-auto max-w-[90%] rounded-xl rounded-tr-sm bg-mint/15 px-3 py-2 text-[13px] ring-1 ring-mint/25">
                   Of course. Are you an existing client, or is this your first call with us?
                 </p>
               </div>
               <div className="rounded-xl border border-line bg-ink/60 p-4">
-                <MiniHead label="CRM sync · real time" />
+                <MiniHead label="CRM sync, real time" />
                 {[
                   ["Caller details", "Synced"],
                   ["Call outcome", "Synced"],
@@ -310,23 +299,23 @@ export function Results({ heading = "Proven with accounting firms.", showCopy = 
       <div aria-hidden="true" className="absolute inset-x-0 top-0 -z-10 h-full bg-[radial-gradient(ellipse_60%_50%_at_50%_0%,rgba(62,132,107,0.18),transparent)]" />
       <div className="container-x">
         <Reveal>
-          <p className="eyebrow">Real result · CPA firm client</p>
+          <p className="eyebrow">Result from a CPA firm client</p>
         </Reveal>
         <h2 className="h-section mt-6 max-w-4xl">
           <WordsRise text={heading} />
         </h2>
 
         <div className="mt-14 grid gap-4 lg:grid-cols-[1.4fr_1fr]">
-          <Reveal className="pane p-8 sm:p-10">
+          <Reveal className="pane min-w-0 p-6 sm:p-10">
             <p className="mono-label">Missed call rate</p>
-            <div className="mt-6 flex items-end gap-6 sm:gap-10">
+            <div className="mt-6 flex items-end gap-4 sm:gap-10">
               <div>
-                <p className="font-display text-[clamp(4rem,10vw,8rem)] leading-none font-medium tracking-[-0.05em] text-paper/30 line-through decoration-coral/70 decoration-2">32%</p>
+                <p className="font-display text-[clamp(3.2rem,10vw,8rem)] leading-none font-medium tracking-[-0.05em] text-paper/30 line-through decoration-coral/70 decoration-2">32%</p>
                 <p className="mono-label mt-2">Before Calvo</p>
               </div>
-              <span className="mb-10 text-3xl text-mint">→</span>
+              <span aria-hidden="true" className="mb-8 text-2xl text-mint sm:mb-10 sm:text-3xl">→</span>
               <div>
-                <p className="font-display text-[clamp(4rem,10vw,8rem)] leading-none font-medium tracking-[-0.05em] text-mint">
+                <p className="font-display text-[clamp(3.2rem,10vw,8rem)] leading-none font-medium tracking-[-0.05em] text-mint">
                   <CountUp from={32} to={5} suffix="%" duration={2} />
                 </p>
                 <p className="mono-label mt-2">After Calvo</p>
@@ -340,24 +329,18 @@ export function Results({ heading = "Proven with accounting firms.", showCopy = 
                 <div key={b.label} className="flex items-center gap-4">
                   <span className="mono-label w-14">{b.label}</span>
                   <div className="h-3 flex-1 overflow-hidden rounded-full bg-white/5">
-                    <m.div
-                      initial={{ width: 0 }}
-                      whileInView={{ width: `${(b.w / 32) * 100}%` }}
-                      viewport={{ once: true }}
-                      transition={{ duration: 1.6, ease: [0.22, 1, 0.36, 1] }}
-                      className={`h-full rounded-full ${b.c}`}
-                    />
+                    <div style={{ width: `${(b.w / 32) * 100}%` }} className={`h-full rounded-full ${b.c}`} />
                   </div>
                 </div>
               ))}
             </div>
           </Reveal>
 
-          <Reveal delay={0.1} className="pane relative flex flex-col justify-between overflow-hidden p-8 sm:p-10">
+          <Reveal delay={0.1} className="pane relative flex min-w-0 flex-col justify-between overflow-hidden p-6 sm:p-10">
             <div aria-hidden="true" className="absolute -right-20 -bottom-20 size-72 rounded-full bg-mint/20 blur-3xl" />
             <div>
               <p className="mono-label">Revenue lift</p>
-              <p className="mt-6 font-display text-[clamp(4rem,10vw,8rem)] leading-none font-medium tracking-[-0.05em] text-gradient">
+              <p className="mt-6 font-display text-[clamp(3.2rem,10vw,8rem)] leading-none font-medium tracking-[-0.05em] text-mint-2">
                 <CountUp to={13} prefix="+" suffix="%" />
               </p>
               <p className="mono-label mt-2">Attributed to recovered calls</p>
@@ -375,7 +358,7 @@ export function Results({ heading = "Proven with accounting firms.", showCopy = 
               <Link href="/for-businesses" className="text-mint underline-offset-4 hover:underline">service businesses</Link> — rebuilt around each one.
             </p>
             <Link href="/for-cpa-firms" className="btn-ghost shrink-0">
-              AI receptionist for CPA firms →
+              Read about Calvo for CPA firms
             </Link>
           </Reveal>
         )}
@@ -413,7 +396,7 @@ export function Calculator() {
           <Slider label="Callers who would have bought" value={conv} min={5} max={100} onChange={setConv} format={(v) => `${v}%`} />
           <div className="mt-8 rounded-2xl border border-mint/25 bg-mint/[0.06] p-6">
             <p className="mono-label text-mint">Estimated revenue left unanswered / month</p>
-            <AnimatePresence mode="popLayout">
+            <AnimatePresence mode="popLayout" initial={false}>
               <m.p
                 key={monthly}
                 initial={{ opacity: 0, y: 10 }}
@@ -428,7 +411,7 @@ export function Calculator() {
             <p className="mt-3 text-[13px] text-mute">Missed calls × 4.33 weeks × conversion × customer value.</p>
           </div>
           <Link href="#book-a-demo" className="btn-primary mt-6 w-full">
-            Get those calls answered →
+            Book a demo
           </Link>
         </Reveal>
       </div>
@@ -522,7 +505,7 @@ export function Pricing({ variant = "home" }: { variant?: "home" | "full" }) {
         </div>
 
         <div className="mt-12 grid gap-4 lg:grid-cols-3">
-          <AnimatePresence mode="popLayout">
+          <AnimatePresence mode="popLayout" initial={false}>
             {plans.map((p, i) => (
               <m.div
                 key={mode + p.name}
@@ -541,7 +524,7 @@ export function Pricing({ variant = "home" }: { variant?: "home" | "full" }) {
         {variant === "home" ? (
           <Reveal className="mt-10 text-center">
             <Link href="/pricing" className="btn-ghost">
-              Full pricing, plan comparison and pricing FAQs →
+              Compare all plans and pricing FAQs
             </Link>
           </Reveal>
         ) : (
@@ -555,8 +538,7 @@ export function Pricing({ variant = "home" }: { variant?: "home" | "full" }) {
           <ul className="grid gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-2">
             {WHY.map((w, i) => (
               <Reveal as="li" key={w.title} delay={i * 0.06} className="bg-ink p-7">
-                <span className="font-mono text-[12px] text-mint">0{i + 1}</span>
-                <h3 className="mt-3 text-lg font-medium">{w.title}</h3>
+                <h3 className=" text-lg font-medium">{w.title}</h3>
                 <p className="mt-2 text-[14.5px] leading-relaxed text-paper/55">{w.body}</p>
               </Reveal>
             ))}
@@ -589,7 +571,7 @@ function PlanCard({ plan }: { plan: Plan }) {
       }`}
     >
       {plan.badge && (
-        <span className={`absolute -top-3 left-8 rounded-full px-3 py-1 font-mono text-[10.5px] tracking-wide uppercase ${plan.highlight ? "bg-mint text-ink" : "border border-line-2 bg-ink text-mint"}`}>
+        <span className={`absolute -top-3 left-8 rounded-full px-3 py-1 text-[12px] font-medium ${plan.highlight ? "bg-mint text-ink" : "border border-line-2 bg-ink text-mint"}`}>
           {plan.badge}
         </span>
       )}
@@ -601,7 +583,7 @@ function PlanCard({ plan }: { plan: Plan }) {
         <span className="font-display text-6xl font-medium tracking-[-0.04em]">${plan.price.toLocaleString()}</span>
         <span className="text-mute">/ month</span>
       </p>
-      <p className="mt-2 font-mono text-[13px] text-mint">{plan.minutes} minutes included</p>
+      <p className="mt-2 text-[14px] font-medium text-mint tabular-nums">{plan.minutes} minutes included</p>
       <ul className="mt-8 flex-1 space-y-3 border-t border-line pt-6">
         {plan.features.map((f) => (
           <li key={f} className="flex gap-3 text-[14.5px] text-paper/80">
@@ -724,7 +706,7 @@ export function BookDemo() {
             <p className="eyebrow">Next step</p>
           </Reveal>
           <h2 className="h-display mt-6 text-[clamp(3.2rem,8vw,7.5rem)]">
-            <WordsRise text="See it answer" /> <WordsRise text="your phone." className="text-gradient italic" delay={0.2} />
+            <WordsRise text="See it answer" /> <WordsRise text="your phone." />
           </h2>
           <Reveal delay={0.2}>
             <p className="mt-6 max-w-lg text-lg text-paper/65">A short call, a look at how your agent would handle your real callers, and a straight answer on whether Calvo fits.</p>
@@ -765,7 +747,7 @@ export function BookDemo() {
               </select>
             </label>
             <button type="submit" className="btn-primary mt-7 w-full">
-              Send on WhatsApp →
+              Send on WhatsApp
             </button>
           </form>
         </Reveal>
@@ -817,17 +799,14 @@ export function IndustriesGrid({ exclude, title = "Rebuilt around every business
           <WordsRise text={title} />
         </h2>
         <div className={`mt-12 grid gap-4 sm:grid-cols-2 ${list.length === 4 ? "lg:grid-cols-4" : "lg:grid-cols-3"}`}>
-          {list.map((i, idx) => (
-            <Reveal key={i.slug} delay={idx * 0.06}>
-              <Link href={`/${i.slug}`} className="pane group flex h-full min-h-56 flex-col justify-between p-7 transition duration-500 hover:-translate-y-1 hover:border-mint/40">
-                <span className="font-mono text-[12px] text-mint">0{INDUSTRIES.indexOf(i) + 1}</span>
-                <div>
-                  <h3 className="font-display text-2xl font-medium tracking-tight">{i.name}</h3>
-                  <p className="mt-2 line-clamp-2 text-[14px] text-paper/55">{i.lede}</p>
-                  <span className="mt-5 inline-flex items-center gap-2 text-[14px] text-mint">
-                    Explore <span className="transition group-hover:translate-x-1">→</span>
-                  </span>
-                </div>
+          {list.map((i) => (
+            <Reveal key={i.slug}>
+              <Link href={`/${i.slug}`} className="pane group flex h-full flex-col p-7 transition-colors duration-300 hover:border-mint/40">
+                <h3 className="font-display text-2xl font-medium tracking-tight">{i.name}</h3>
+                <p className="mt-3 text-[14.5px] leading-relaxed text-paper/60">{i.lede}</p>
+                <span className="mt-auto pt-6 text-[14px] font-medium text-mint underline-offset-4 group-hover:underline">
+                  Calvo for {i.short === "CPA firms" ? "CPA firms" : i.short.toLowerCase()}
+                </span>
               </Link>
             </Reveal>
           ))}

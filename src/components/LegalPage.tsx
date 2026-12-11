@@ -10,7 +10,7 @@ export function LegalPage({ title, intro, sections }: { title: string; intro: st
       <div className="container-x">
         <p className="eyebrow">Legal</p>
         <h1 className="h-display mt-6 text-[clamp(3rem,7vw,6rem)]">{title}</h1>
-        <p className="mono-label mt-6">Last updated · 2 August 2026</p>
+        <p className="mono-label mt-6">Last updated 2 August 2026</p>
         <div className="mt-14 grid gap-14 lg:grid-cols-[260px_1fr]">
           <nav aria-label="On this page" className="hidden lg:block">
             <ul className="sticky top-32 space-y-2 border-l border-line">

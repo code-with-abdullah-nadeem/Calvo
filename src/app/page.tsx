@@ -39,7 +39,7 @@ export default function Home() {
         accent="your business does."
         lede="Calvo is an AI receptionist for CPA firms, restaurants, and cafes — custom-trained on how your business actually runs, so no call goes unanswered."
         transcript={HOME_TRANSCRIPT}
-        callLabel="Inbound · first-time caller"
+        callLabel="First-time caller"
       />
       <MissedCalls />
       <HowItWorks />

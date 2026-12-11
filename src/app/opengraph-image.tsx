@@ -6,7 +6,7 @@ export const contentType = "image/png";
 
 export default function Image() {
   return ogImage({
-    eyebrow: "AI receptionist · 24/7",
+    eyebrow: "AI receptionist, answering 24/7",
     title: "An AI receptionist that answers the way your business does.",
     footer: ["Answers, qualifies and routes every call", "www.getcalvo.com"],
   });

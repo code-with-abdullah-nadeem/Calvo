@@ -16,13 +16,7 @@ export function Problems({ industry }: { industry: Industry }) {
         <ul className="mt-14 grid gap-4 lg:grid-cols-3">
           {industry.problems.map((p, i) => (
             <Reveal as="li" key={p.title} delay={i * 0.08} className="pane relative overflow-hidden p-8">
-              <span aria-hidden="true" className="absolute -top-6 -right-2 font-display text-[9rem] leading-none font-semibold text-white/[0.03]">
-                {i + 1}
-              </span>
-              <span aria-hidden="true" className="inline-flex items-center gap-2 rounded-full border border-coral/30 bg-coral/10 px-3 py-1 font-mono text-[10.5px] tracking-wide text-coral uppercase">
-                <span className="size-1.5 rounded-full bg-coral" /> Pain point
-              </span>
-              <h3 className="mt-6 font-display text-2xl font-medium tracking-tight">{p.title}</h3>
+              <h3 className="font-display text-2xl font-medium tracking-tight">{p.title}</h3>
               <p className="mt-3 leading-relaxed text-paper/60">{p.body}</p>
             </Reveal>
           ))}
@@ -45,7 +39,7 @@ export function VerticalSteps({ industry }: { industry: Industry }) {
         <ol className="mt-14 grid gap-4 md:grid-cols-2">
           {industry.steps.map((s, i) => (
             <Reveal as="li" key={s.title} delay={i * 0.06} className="pane p-8">
-              <span className="font-mono text-[12px] text-mint">Step 0{i + 1}</span>
+              <span className="text-[13px] font-medium text-mint">Step {i + 1}</span>
               <h3 className="mt-3 font-display text-2xl font-medium tracking-tight">{s.title}</h3>
               <p className="mt-3 leading-relaxed text-paper/60">{s.body}</p>
             </Reveal>
@@ -53,7 +47,7 @@ export function VerticalSteps({ industry }: { industry: Industry }) {
         </ol>
         <Reveal className="mt-8">
           <Link href="/#how-it-works" className="text-[15px] text-mint underline-offset-4 hover:underline">
-            See how Calvo works for every business →
+            How Calvo works for every business
           </Link>
         </Reveal>
       </div>
@@ -151,7 +145,7 @@ export function Decide({ industry }: { industry: Industry }) {
         <ul className="min-w-0 space-y-3">
           {industry.decide.map((d, i) => (
             <Reveal as="li" key={d} delay={i * 0.05} className="flex gap-4 rounded-2xl border border-line bg-ink/60 p-5">
-              <span className="font-mono text-[12px] text-mint">0{i + 1}</span>
+              <span aria-hidden="true" className="mt-2 size-1.5 shrink-0 rounded-full bg-mint" />
               <span className="text-[15px] leading-relaxed text-paper/80">{d}</span>
             </Reveal>
           ))}
@@ -173,14 +167,14 @@ export function CostTeaser({ industry }: { industry: Industry }) {
           </div>
           <div className="flex flex-col gap-3 lg:items-end">
             <div className="rounded-2xl border border-mint/30 bg-mint/[0.07] px-6 py-5 lg:text-right">
-              <p className="mono-label text-mint">Managed · Pilot</p>
+              <p className="mono-label text-mint">Managed Pilot plan</p>
               <p className="mt-1 font-display text-4xl font-medium tracking-tight">
                 $1,000<span className="text-base text-mute">/month</span>
               </p>
-              <p className="mt-1 text-[13px] text-paper/60">3,000 minutes · 30-day pilot</p>
+              <p className="mt-1 text-[13px] text-paper/60">3,000 minutes, 30-day pilot</p>
             </div>
             <Link href="/pricing" className="btn-ghost">
-              See all Calvo plans and prices →
+              See all plans and prices
             </Link>
           </div>
         </Reveal>
@@ -207,7 +201,6 @@ export function Related({ industry }: { industry: Industry }) {
             <li key={l.href}>
               <Link href={l.href} className="group flex items-center justify-between rounded-2xl border border-line px-5 py-4 text-[15px] transition hover:border-mint/40 hover:text-mint">
                 {l.label}
-                <span className="text-mint transition group-hover:translate-x-1">→</span>
               </Link>
             </li>
           ))}
