@@ -272,7 +272,7 @@ export const INDUSTRIES: Industry[] = [
     faqs: [
       {
         q: "Can Calvo take restaurant reservations by phone?",
-        a: "Calvo answers reservation calls and captures the party size, date, time, name and a callback number, then passes them to your team the way you choose. Ask us on a call how this would work with the reservation tool you use.",
+        a: "Calvo answers reservation calls and captures the party size, date, time, name and a callback number, then passes them to your team the way you choose. Ask us on WhatsApp how this would work with the reservation tool you use.",
       },
       {
         q: "Does Calvo integrate with my POS or reservation platform?",

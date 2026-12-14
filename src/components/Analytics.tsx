@@ -40,7 +40,6 @@ export function track(event: string, extra: Record<string, unknown> = {}) {
 function ctaEvent(a: HTMLAnchorElement): string | null {
   const href = a.getAttribute("href") || "";
   const text = (a.textContent || "").toLowerCase();
-  if (href.startsWith("tel:")) return "cta_click_call";
   if (href.includes("wa.me/")) return "cta_click_whatsapp";
   if (href.includes("agents.getcalvo.com")) return "cta_click_sign_in";
   if (href.includes("#book-a-demo")) return text.includes("pilot") ? "cta_click_start_pilot" : "cta_click_book_demo";

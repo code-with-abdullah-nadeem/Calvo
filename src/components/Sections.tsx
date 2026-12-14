@@ -5,6 +5,7 @@ import { AnimatePresence, m, useMotionValueEvent, useReducedMotion, useScroll, u
 import { useRef, useState } from "react";
 import { CountUp, Reveal, WordsRise } from "./Reveal";
 import { Waveform } from "./LiveConsole";
+import { WhatsAppIcon } from "./WhatsAppIcon";
 import { FAQ, INDUSTRIES, MANAGED_PLANS, MARQUEE, SELF_PLANS, SITE, STEPS, WHY, type Plan } from "@/lib/site";
 
 /* ───────────────────────── Missed calls ───────────────────────── */
@@ -519,7 +520,7 @@ export function Pricing({ variant = "home" }: { variant?: "home" | "full" }) {
             ))}
           </AnimatePresence>
         </div>
-        {mode === "self" && <p className="mt-6 text-center text-[13.5px] text-mute">Sign-in is for accounts we have already provisioned. New to Calvo? Talk to us first.</p>}
+        {mode === "self" && <p className="mt-6 text-center text-[13.5px] text-mute">Sign-in is for accounts we have already provisioned. New to Calvo? Message us on WhatsApp first.</p>}
 
         {variant === "home" ? (
           <Reveal className="mt-10 text-center">
@@ -551,8 +552,8 @@ export function Pricing({ variant = "home" }: { variant?: "home" | "full" }) {
             <h3 className="font-display text-2xl font-medium tracking-tight">Something else entirely?</h3>
             <p className="mt-2 max-w-xl text-paper/60">High call volume, several locations, or a workflow none of this covers — tell us how it runs and we will quote it.</p>
           </div>
-          <a href={SITE.phone.href} className="btn-ghost shrink-0">
-            Call us — {SITE.phone.label}
+          <a href={SITE.whatsapp.href} target="_blank" rel="noopener noreferrer" className="btn-ghost shrink-0">
+            <WhatsAppIcon /> Message us on WhatsApp
           </a>
         </Reveal>
       </div>
@@ -636,9 +637,9 @@ export function Faq({
           </h2>
           <Reveal delay={0.2}>
             <p className="mt-6 max-w-sm text-paper/60">
-              If your question is not here, ask the assistant in the corner or call{" "}
-              <a href={SITE.phone.href} data-cta="call" className="text-mint underline-offset-4 hover:underline">
-                {SITE.phone.label}
+              If your question is not here, ask the assistant in the corner or message us on 
+              <a href={SITE.whatsapp.href} target="_blank" rel="noopener noreferrer" className="text-mint underline-offset-4 hover:underline">
+                WhatsApp
               </a>
               .
             </p>
@@ -709,17 +710,14 @@ export function BookDemo() {
             <WordsRise text="See it answer" /> <WordsRise text="your phone." />
           </h2>
           <Reveal delay={0.2}>
-            <p className="mt-6 max-w-lg text-lg text-paper/65">A short call, a look at how your agent would handle your real callers, and a straight answer on whether Calvo fits.</p>
+            <p className="mt-6 max-w-lg text-lg text-paper/65">A short WhatsApp chat, a look at how your agent would handle your real callers, and a straight answer on whether Calvo fits.</p>
           </Reveal>
           <Reveal delay={0.3} className="mt-9 flex flex-wrap gap-3">
-            <a href={SITE.phone.href} className="btn-primary">
-              <PhoneIcon /> Call us — {SITE.phone.label}
-            </a>
-            <a href={SITE.whatsapp.href} target="_blank" rel="noopener noreferrer" className="btn-ghost">
-              WhatsApp — {SITE.whatsapp.label}
+            <a href={SITE.whatsapp.href} target="_blank" rel="noopener noreferrer" className="btn-primary">
+              <WhatsAppIcon /> Message us on WhatsApp
             </a>
           </Reveal>
-          <p className="mt-4 text-[13px] text-mute">The first number takes calls. WhatsApp is the one to message.</p>
+          <p className="mt-4 text-[13px] text-mute">We only take enquiries on WhatsApp: {SITE.whatsapp.label}.</p>
         </div>
 
         <Reveal delay={0.15} className="pane bg-ink-2/80 p-7 sm:p-9">
@@ -771,19 +769,6 @@ function Field({ label, value, onChange, placeholder, autoComplete }: { label: s
   );
 }
 
-function PhoneIcon() {
-  return (
-    <svg viewBox="0 0 24 24" className="size-4" aria-hidden="true">
-      <path
-        d="M5 4h3l2 5-2.5 1.5a11 11 0 0 0 6 6L15 14l5 2v3a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="1.8"
-        strokeLinejoin="round"
-      />
-    </svg>
-  );
-}
 
 /* ───────────────────────── Industries strip ───────────────────────── */
 

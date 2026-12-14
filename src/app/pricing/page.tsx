@@ -96,7 +96,7 @@ export default function PricingPage() {
             <Reveal>
               <h3 className="font-display text-2xl font-medium tracking-tight">AI receptionist cost on a self-configure plan</h3>
               <p className="mt-3 leading-relaxed text-paper/65">
-                Self-configure plans are $100/month for 150 minutes (Starter), $150/month for 250 minutes (Growth) and $200/month for 400 minutes (Scale). You configure your own agent in the dashboard and point your calls at it. It is the same answering engine as the managed plans, with none of the setup done for you. Sign-in is for accounts we have already provisioned, so new customers talk to us first.
+                Self-configure plans are $100/month for 150 minutes (Starter), $150/month for 250 minutes (Growth) and $200/month for 400 minutes (Scale). You configure your own agent in the dashboard and point your calls at it. It is the same answering engine as the managed plans, with none of the setup done for you. Sign-in is for accounts we have already provisioned, so new customers message us on WhatsApp first.
               </p>
             </Reveal>
             <Reveal>
@@ -126,7 +126,7 @@ export default function PricingPage() {
             <Reveal>
               <h3 className="font-display text-2xl font-medium tracking-tight">Price per included minute</h3>
               <p className="mt-3 leading-relaxed text-paper/65">
-                Dividing each plan&apos;s monthly price by its included minutes gives a rough comparison between plans. This is arithmetic on the published prices, not an overage rate: overage terms are set per plan and confirmed with you on a call.
+                Dividing each plan&apos;s monthly price by its included minutes gives a rough comparison between plans. This is arithmetic on the published prices, not an overage rate: overage terms are set per plan and confirmed with you on WhatsApp.
               </p>
               <div className="mt-5 overflow-x-auto rounded-2xl border border-line">
                 <table className="w-full min-w-[520px] text-left text-[14.5px]">

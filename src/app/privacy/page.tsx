@@ -22,7 +22,7 @@ export default function Privacy() {
         {
           h: "Information you give us",
           p: [
-            "When you book a demo, call us, message us on WhatsApp, or send an enquiry through the site, we collect your name, email address, phone number, company name, and whatever else you choose to include in your message.",
+            "When you book a demo, message us on WhatsApp, or send an enquiry through the site, we collect your name, email address, phone number, company name, and whatever else you choose to include in your message.",
             "When you become a client, we collect the operational details needed to build your agent: your services, hours, pricing logic, escalation rules, and the questions your callers typically ask.",
           ],
         },
@@ -80,7 +80,7 @@ export default function Privacy() {
           h: "Your rights",
           p: [
             "Depending on where you live, you may have the right to access, correct, delete, or export your personal information, to object to or restrict processing, and to complain to a supervisory authority.",
-            "To exercise any of these, contact us on the number or WhatsApp line published on this site. If your data was processed on behalf of one of our clients, we will refer the request to that client and support them in answering it.",
+            "To exercise any of these, contact us on the WhatsApp number published on this site. If your data was processed on behalf of one of our clients, we will refer the request to that client and support them in answering it.",
           ],
         },
         { h: "Cookies", p: ["This site uses only the cookies needed to serve and secure the pages. We do not set advertising or cross-site tracking cookies."] },

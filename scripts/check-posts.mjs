@@ -13,6 +13,7 @@ const DOLLARS_OK = new Set(["$100", "$150", "$200", "$1,000", "$1,700", "$2,500"
 const PCT_OK = new Set(["32%", "5%", "13%"]);
 const BANNED = [
   [/digivixo/i, "mentions Digivixo"],
+  [/480[-. )]*480[-. ]*6524|\bcall us\b|give us a call|tel:/i, "phone contact (Calvo is WhatsApp-only)"],
   [/\bfree trial\b(?![^.]*\b(no|not|isn't|doesn't)\b)/i, "offers a free trial (Calvo has a pilot, not a free trial)"],
   [/\bHIPAA[- ]compliant\b|\bSOC ?2\b|\bcertified\b/i, "certification claim"],
   [/\b(sends?|texts?) (an? )?(SMS|text message|confirmation text)/i, "SMS feature claim"],

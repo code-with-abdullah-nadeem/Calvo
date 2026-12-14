@@ -32,7 +32,7 @@ function answer(q: string): string {
     }
   });
   if (best >= 0 && score >= 1) return FAQ[best].a;
-  return `I'm not sure about that one. The quickest way to a straight answer is a call: ${SITE.phone.label}, or WhatsApp ${SITE.whatsapp.label}.`;
+  return `I'm not sure about that one. The quickest way to a straight answer is a WhatsApp message to ${SITE.whatsapp.label}.`;
 }
 
 export function Assistant() {

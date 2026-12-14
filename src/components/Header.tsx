@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { AnimatePresence, m } from "motion/react";
 import { Logo } from "./Logo";
+import { WhatsAppIcon } from "./WhatsAppIcon";
 import { INDUSTRIES, NAV, SITE } from "@/lib/site";
 
 const LINKS = NAV;
@@ -80,8 +81,8 @@ export function Header() {
           </nav>
 
           <div className="flex items-center gap-2">
-            <a href={SITE.phone.href} className="hidden rounded-full px-3 py-2 text-[14px] tabular-nums whitespace-nowrap text-paper/80 transition hover:text-mint md:inline-flex">
-              {SITE.phone.label}
+            <a href={SITE.whatsapp.href} target="_blank" rel="noopener noreferrer" className="hidden items-center gap-2 rounded-full px-3 py-2 text-[14px] whitespace-nowrap text-paper/80 transition hover:text-mint md:inline-flex">
+              <WhatsAppIcon /> WhatsApp us
             </a>
             <Link href="/#book-a-demo" className="btn-primary hidden px-5 py-2.5 text-[14px] whitespace-nowrap sm:inline-flex">
               Book a demo
@@ -138,8 +139,8 @@ export function Header() {
                 </Link>
               ))}
               <div className="mt-auto flex flex-col gap-3 pt-10">
-                <a href={SITE.phone.href} className="btn-ghost">
-                  {SITE.phone.label}
+                <a href={SITE.whatsapp.href} target="_blank" rel="noopener noreferrer" className="btn-ghost">
+                  <WhatsAppIcon /> WhatsApp {SITE.whatsapp.label}
                 </a>
                 <Link href="/#book-a-demo" onClick={() => setOpen(false)} className="btn-primary">
                   Book a demo

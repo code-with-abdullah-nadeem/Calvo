@@ -40,10 +40,10 @@ faqs:                      # 3–5 questions. Shown on the page AND used for FAQ
 - The business keeps its existing phone number.
 - Self-configure plans: Starter $100/month (150 minutes), Growth $150/month (250 minutes), Scale $200/month (400 minutes). Sign-in is only for accounts Calvo has already provisioned.
 - Managed plans: Pilot $1,000/month (3,000 minutes, 30-day pilot, full refund if there is no measurable improvement), Standard $1,700/month (5,600 minutes, 48-hour setup), Pro $2,500/month (8,150 minutes, built for peak seasons, can be rotated back down).
-- Overage terms are not published; they are confirmed on a call.
+- Overage terms are not published; they are confirmed with you on WhatsApp.
 - The only result: **one CPA firm client cut its missed call rate from 32% to 5% and attributed a 13% revenue lift to recovered calls.** Always add "one client's numbers, not a guarantee". Never apply it to other industries.
 - Calvo is not a substitute for a person when a call is urgent, medical, legal or safety-critical; escalation rules exist for that.
-- Contact: +1 (480) 480-6524 (calls), WhatsApp +1 (425) 477-8523.
+- Contact: **WhatsApp only**, +1 (425) 477-8523 (https://wa.me/14254778523). Never publish a phone number to call, and never tell readers to "call us"; say "message us on WhatsApp".
 
 **Never write:**
 

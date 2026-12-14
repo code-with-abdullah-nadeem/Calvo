@@ -38,11 +38,7 @@ export function LegalPage({ title, intro, sections }: { title: string; intro: st
             <section className="mt-12 border-t border-line pt-8">
               <h2 className="font-display text-2xl font-medium tracking-tight">Questions</h2>
               <p className="mt-4 text-paper/65">
-                Reach us on either of these and we will answer.{" "}
-                <a href={SITE.phone.href} className="text-mint hover:underline">
-                  {SITE.phone.label}
-                </a>{" "}
-                or{" "}
+                Message us on WhatsApp and we will answer.{" "}
                 <a href={SITE.whatsapp.href} className="text-mint hover:underline" target="_blank" rel="noopener noreferrer">
                   WhatsApp {SITE.whatsapp.label}
                 </a>

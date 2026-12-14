@@ -42,7 +42,7 @@ You pay a fixed amount for each call answered, regardless of length. It is predi
 
 ### Flat-rate monthly plans
 
-You pay a monthly fee that includes a set number of minutes or calls. Calvo's plans work this way: self-configure plans are Starter at $100/month (150 minutes), Growth at $150/month (250 minutes) and Scale at $200/month (400 minutes), and managed plans are Pilot at $1,000/month (3,000 minutes), Standard at $1,700/month (5,600 minutes) and Pro at $2,500/month (8,150 minutes). Overage terms are not published and are confirmed on a call. With any flat plan, the overage terms matter as much as the headline fee.
+You pay a monthly fee that includes a set number of minutes or calls. Calvo's plans work this way: self-configure plans are Starter at $100/month (150 minutes), Growth at $150/month (250 minutes) and Scale at $200/month (400 minutes), and managed plans are Pilot at $1,000/month (3,000 minutes), Standard at $1,700/month (5,600 minutes) and Pro at $2,500/month (8,150 minutes). Overage terms are not published and are confirmed with you on WhatsApp. With any flat plan, the overage terms matter as much as the headline fee.
 
 ## What actually drives your bill
 

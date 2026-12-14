@@ -99,7 +99,7 @@ Be honest with yourself about these cases:
 
 ## What it costs
 
-Self-configure plans are Starter at $100/month (150 minutes), Growth at $150/month (250 minutes) and Scale at $200/month (400 minutes). Managed plans are Pilot at $1,000/month (3,000 minutes, a 30-day pilot with a full refund if there is no measurable improvement), Standard at $1,700/month (5,600 minutes, 48-hour setup) and Pro at $2,500/month (8,150 minutes, built for peak seasons and can be rotated back down). Overage terms are confirmed on a call. Details are on the [pricing page](/pricing), and our [AI receptionist cost guide](/blog/ai-receptionist-cost) explains how to estimate your minutes. See also [how Calvo works for CPA firms](/for-cpa-firms).
+Self-configure plans are Starter at $100/month (150 minutes), Growth at $150/month (250 minutes) and Scale at $200/month (400 minutes). Managed plans are Pilot at $1,000/month (3,000 minutes, a 30-day pilot with a full refund if there is no measurable improvement), Standard at $1,700/month (5,600 minutes, 48-hour setup) and Pro at $2,500/month (8,150 minutes, built for peak seasons and can be rotated back down). Overage terms are confirmed with you on WhatsApp. Details are on the [pricing page](/pricing), and our [AI receptionist cost guide](/blog/ai-receptionist-cost) explains how to estimate your minutes. See also [how Calvo works for CPA firms](/for-cpa-firms).
 
 ## A short checklist before you start
 

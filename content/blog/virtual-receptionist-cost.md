@@ -43,7 +43,7 @@ An AI receptionist is software, so it is not billed against staff time per call.
 | Standard | Managed | $1,700 | 5,600 |
 | Pro | Managed | $2,500 | 8,150 |
 
-On self-configure plans you set up the agent. On managed plans Calvo builds, tests and maintains it, and syncs calls, outcomes and caller details to your CRM in real time. Overage terms are confirmed on a call. The Pilot is a 30-day pilot with a full refund if there is no measurable improvement. See [the full breakdown of AI receptionist cost](/blog/ai-receptionist-cost) for more.
+On self-configure plans you set up the agent. On managed plans Calvo builds, tests and maintains it, and syncs calls, outcomes and caller details to your CRM in real time. Overage terms are confirmed with you on WhatsApp. The Pilot is a 30-day pilot with a full refund if there is no measurable improvement. See [the full breakdown of AI receptionist cost](/blog/ai-receptionist-cost) for more.
 
 ## Virtual receptionist cost vs AI cost: what differs
 

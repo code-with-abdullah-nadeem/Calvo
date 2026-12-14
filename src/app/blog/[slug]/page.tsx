@@ -107,7 +107,7 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
           <div className="mx-auto max-w-3xl">
             <aside className="pane mt-14 p-8">
               <h2 className="font-display text-2xl font-medium tracking-tight">See Calvo answer your phone</h2>
-              <p className="mt-2 text-paper/60">A short call, a look at how your agent would handle your real callers, and a straight answer on whether Calvo fits.</p>
+              <p className="mt-2 text-paper/60">A short WhatsApp chat, a look at how your agent would handle your real callers, and a straight answer on whether Calvo fits.</p>
               <div className="mt-5 flex flex-wrap gap-3">
                 <Link href="/#book-a-demo" className="btn-primary">Book a demo</Link>
                 <Link href="/pricing" className="btn-ghost">See pricing</Link>

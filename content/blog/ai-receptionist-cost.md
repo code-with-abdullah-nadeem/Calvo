@@ -14,7 +14,7 @@ faqs:
   - q: "How many minutes does my business need?"
     a: "Multiply calls per day by average call length in minutes by the days per month your line is busy. Treat the result as a first estimate, and remember that missed calls are not in your records."
   - q: "What happens if I go over my included minutes?"
-    a: "At Calvo, overage terms are set per plan and confirmed with you on a call before you start. With any provider, ask for the terms in writing."
+    a: "At Calvo, overage terms are set per plan and confirmed with you on WhatsApp before you start. With any provider, ask for the terms in writing."
 ---
 How much does an AI receptionist cost? If you have looked at AI receptionists or AI answering services, you have probably noticed that prices are hard to compare. Some tools advertise a low monthly fee; others quote four figures. Both can be fair prices, because they are often selling different things. This guide explains the two pricing models you will run into, what actually drives the cost, and how to estimate how many minutes your own phone line needs before you talk to anyone.
 
@@ -95,7 +95,7 @@ Two cautions. First, if you are currently missing calls, your phone records unde
 
 ## What about going over your minutes?
 
-Ask every provider exactly what happens when you exceed your included minutes, and get it in writing. At Calvo, overage terms are set per plan and are not published on the site; rather than quote a number it cannot stand behind, the team confirms the exact terms with you on a call before you start.
+Ask every provider exactly what happens when you exceed your included minutes, and get it in writing. At Calvo, overage terms are set per plan and are not published on the site; rather than quote a number it cannot stand behind, the team confirms the exact terms with you on WhatsApp before you start.
 
 ## Questions to ask any AI receptionist provider about cost
 
