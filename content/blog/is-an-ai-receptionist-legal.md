@@ -4,7 +4,7 @@ description: "Is an AI receptionist legal for your business? What the FCC's 2024
 category: "Compliance"
 keyword: "is an ai receptionist legal"
 datePublished: "2026-12-11"
-dateModified: "2026-12-11"
+dateModified: "2026-12-14"
 draft: false
 faqs:
   - q: "Is it legal to use an AI receptionist to answer business calls?"
@@ -101,3 +101,4 @@ Where businesses get into trouble is usually not the technology itself but the d
 - [AI receptionist vs answering service vs voicemail](/blog/ai-receptionist-vs-answering-service-vs-voicemail)
 - [How much does an AI receptionist cost?](/blog/ai-receptionist-cost)
 - [Calvo pricing and plans](/pricing)
+- [AI receptionist for accountants: setup, rules and results](/blog/ai-receptionist-for-accountants)

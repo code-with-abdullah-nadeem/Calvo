@@ -22,19 +22,23 @@ Search-volume notes come from the SEO brief of 2026-12-10 (US, monthly estimates
 
 ## Cost cluster (≈70–170/mo per variant, 15+ variants)
 
-- [ ] answering service cost — How much does an answering service cost? Pricing models compared — commercial — /pricing
-- [ ] virtual receptionist cost — Virtual receptionist vs AI receptionist cost: what you actually pay for — commercial — /pricing
-- [ ] cost of a receptionist — What does a full-time receptionist cost? Wages, overhead and alternatives (use BLS data, linked) — informational — /pricing
+- [x] answering service cost — How much does an answering service cost? Pricing models compared — commercial — /pricing — `answering-service-cost`
+- [x] virtual receptionist cost — Virtual receptionist vs AI receptionist cost: what you actually pay for — commercial — /pricing — `virtual-receptionist-cost`
+- [x] cost of a receptionist — What does a full-time receptionist cost? Wages, overhead and alternatives (use BLS data, linked) — informational — /pricing — `cost-of-a-receptionist`
 - [ ] ai phone answering service pricing — AI phone answering pricing: per-minute vs flat plans explained — commercial — /pricing
 - [ ] after hours answering service cost — After-hours answering: what it costs and when it pays for itself — commercial — /pricing
+- [ ] answering service per minute vs per call — Per-minute vs per-call answering service pricing: which is cheaper for you? — commercial — /pricing
+- [ ] part time receptionist vs answering service — Part-time receptionist vs answering service: cost and coverage compared — commercial — /pricing
 
 ## CPA & accounting cluster (only vertical with proof)
 
-- [ ] ai receptionist for accountants (pos 84 in GSC) — AI receptionist for accountants: setup, rules and what to expect — commercial — /for-cpa-firms
+- [x] ai receptionist for accountants (pos 84 in GSC) — AI receptionist for accountants: setup, rules and what to expect — commercial — /for-cpa-firms — `ai-receptionist-for-accountants`
 - [ ] ai answering service for accountants (pos 94) — AI answering service for accounting firms: a buyer's checklist — commercial — /for-cpa-firms
 - [ ] tax season client communication — Tax-season client communication plan for small firms — informational — /for-cpa-firms
 - [ ] cpa firm missed calls — How to measure missed calls at a CPA firm (and set a target) — informational — /for-cpa-firms
 - [ ] bookkeeper answering service — Answering service for bookkeepers: which calls to route where — commercial — /for-cpa-firms
+- [ ] cpa firm phone system — CPA firm phone system checklist: routing, hours and after-hours coverage — informational — /for-cpa-firms
+- [ ] accounting firm intake new clients — New-client intake by phone for accounting firms: questions to ask — informational — /for-cpa-firms
 - [ ] irs notice client call — When a client calls about an IRS notice: a front-desk script (link irs.gov) — informational — /for-cpa-firms
 
 ## Restaurant cluster

@@ -4,7 +4,7 @@ description: "What an AI receptionist is, how it answers and routes calls, what 
 category: "Buyer's guide"
 keyword: "what is an ai receptionist"
 datePublished: "2026-12-11"
-dateModified: "2026-12-11"
+dateModified: "2026-12-14"
 draft: false
 featured: true
 faqs:
@@ -142,3 +142,4 @@ Be honest with yourself here. If almost every call needs your personal judgement
 - [How much does an AI receptionist cost?](/blog/ai-receptionist-cost)
 - [Answering service for accountants: a tax-season playbook](/blog/cpa-firm-tax-season-phone-calls)
 - [Is it legal to use an AI receptionist?](/blog/is-an-ai-receptionist-legal)
+- [Virtual receptionist cost vs AI receptionist cost](/blog/virtual-receptionist-cost)

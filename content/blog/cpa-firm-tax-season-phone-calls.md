@@ -4,7 +4,7 @@ description: "Choosing an answering service for accountants: which tax-season ca
 category: "For CPA firms"
 keyword: "answering service for accountants"
 datePublished: "2026-12-11"
-dateModified: "2026-12-11"
+dateModified: "2026-12-14"
 draft: false
 faqs:
   - q: "How can a CPA firm handle more calls in tax season without hiring?"
@@ -107,3 +107,4 @@ The firms that get the most from any change to their phones are the ones that me
 - [Calvo plans, including the 30-day pilot](/pricing)
 - [What an AI receptionist costs](/blog/ai-receptionist-cost)
 - [AI receptionist vs answering service vs voicemail](/blog/ai-receptionist-vs-answering-service-vs-voicemail)
+- [AI receptionist for accountants: setup, rules and results](/blog/ai-receptionist-for-accountants)
