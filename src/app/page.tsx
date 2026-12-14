@@ -9,6 +9,7 @@ const homeLd = {
       "@type": "WebSite",
       "@id": `${SITE.url}/#website`,
       name: "Calvo",
+      alternateName: "Calvo AI Receptionist",
       url: SITE.url,
       publisher: { "@id": `${SITE.url}/#org` },
       inLanguage: "en-US",

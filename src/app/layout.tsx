@@ -17,7 +17,7 @@ const description =
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
   title: {
-    default: "AI Receptionist & 24/7 Answering Service | Calvo",
+    default: "Calvo: AI Receptionist & 24/7 Answering Service",
     template: "%s",
   },
   description,
@@ -28,12 +28,12 @@ export const metadata: Metadata = {
     siteName: "Calvo",
     locale: "en_US",
     url: "/",
-    title: "AI Receptionist & 24/7 Answering Service | Calvo",
+    title: "Calvo: AI Receptionist & 24/7 Answering Service",
     description,
   },
   twitter: {
     card: "summary_large_image",
-    title: "AI Receptionist & 24/7 Answering Service | Calvo",
+    title: "Calvo: AI Receptionist & 24/7 Answering Service",
     description,
   },
   robots: { index: true, follow: true },
@@ -49,6 +49,7 @@ const jsonLd = {
   "@type": "Organization",
   "@id": `${SITE.url}/#org`,
   name: "Calvo",
+  alternateName: "Calvo AI Receptionist",
   url: SITE.url,
   logo: `${SITE.url}/logo.png`,
   contactPoint: [{ "@type": "ContactPoint", url: "https://wa.me/14254778523", contactType: "sales", availableLanguage: "English" }],
