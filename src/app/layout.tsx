@@ -56,6 +56,7 @@ const jsonLd = {
   logo: `${SITE.url}/logo.png`,
   areaServed: { "@type": "Country", name: "United States" },
   knowsAbout: ["AI receptionist", "AI answering service", "Call answering for CPA firms", "Restaurant phone answering", "Call routing and escalation"],
+  sameAs: Object.values(SITE.profiles),
   contactPoint: [{ "@type": "ContactPoint", url: "https://wa.me/14254778523", contactType: "sales", availableLanguage: "English" }],
 };
 

@@ -3,6 +3,8 @@ export const SITE = {
   url: "https://www.getcalvo.com",
   tagline: "AI calling agents, custom-trained per business.",
   whatsapp: { label: "+1 (425) 477-8523", href: "https://wa.me/14254778523" },
+  /** Official profiles. Listed in Organization schema `sameAs` and the footer. */
+  profiles: { linkedin: "https://www.linkedin.com/company/calvo-ai/" },
   signIn: "https://agents.getcalvo.com/",
 };
 

@@ -33,6 +33,10 @@ export function Footer() {
             {SITE.whatsapp.label}
           </a>
           <span className="text-[12px] text-mute">WhatsApp messages only</span>
+          <a href={SITE.profiles.linkedin} className="mt-3 block text-[15px] hover:text-mint" target="_blank" rel="noopener noreferrer me">
+            LinkedIn
+          </a>
+          <span className="text-[12px] text-mute">Calvo on LinkedIn</span>
         </div>
       </div>
 
