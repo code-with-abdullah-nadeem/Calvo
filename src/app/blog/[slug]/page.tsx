@@ -15,7 +15,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const p = getPost(slug);
   if (!p) return {};
   return {
-    ...pageMeta({ title: `${p.title} | Calvo`, description: p.description, path: `/blog/${p.slug}`, ownImage: true, type: "article" }),
+    ...pageMeta({ title: p.title.length <= 51 ? `${p.title} | Calvo` : p.title, description: p.description, path: `/blog/${p.slug}`, ownImage: true, type: "article" }),
     ...(p.draft ? { robots: { index: false, follow: false } } : {}),
   };
 }

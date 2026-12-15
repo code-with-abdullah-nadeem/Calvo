@@ -50,8 +50,12 @@ const jsonLd = {
   "@id": `${SITE.url}/#org`,
   name: "Calvo",
   alternateName: "Calvo AI Receptionist",
+  description:
+    "Calvo is an AI receptionist and 24/7 answering service, custom-trained on each business to answer, qualify and route inbound calls.",
   url: SITE.url,
   logo: `${SITE.url}/logo.png`,
+  areaServed: { "@type": "Country", name: "United States" },
+  knowsAbout: ["AI receptionist", "AI answering service", "Call answering for CPA firms", "Restaurant phone answering", "Call routing and escalation"],
   contactPoint: [{ "@type": "ContactPoint", url: "https://wa.me/14254778523", contactType: "sales", availableLanguage: "English" }],
 };
 
