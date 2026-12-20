@@ -2,6 +2,11 @@
 
 Every item below is either missing information or a claim you should verify before it goes live. Pages read correctly without them.
 
+## Holiday offer (until 27 Dec 2026)
+
+- **TODO(owner): honour HOLIDAY10 by hand.** The site only displays the offer; nothing applies it automatically. Customers quote the code on WhatsApp (the demo form adds it to the message). Give 10% off their first month.
+- **TODO(owner): remove `src/lib/promo.ts` usages after 28 Dec** (optional — the offer already hides itself after the deadline).
+
 ## Before deploying this branch
 
 - **TODO(owner): move the domain.** www.getcalvo.com still points at the old Vercel project `calvo`. To ship this branch, merge it to `main` (Vercel project `calvo-v2` deploys `main`), then in Vercel remove `getcalvo.com` + `www.getcalvo.com` from `calvo` and add them to `calvo-v2`. Set **www.getcalvo.com as primary** and `getcalvo.com` → **308 redirect to www** (Vercel → Project → Settings → Domains). Today `http://getcalvo.com/` takes two hops (http→https apex→www); configuring the apex as a redirect to `https://www.getcalvo.com` makes it one.

@@ -6,6 +6,7 @@ import { AnimatePresence, m } from "motion/react";
 import { Logo } from "./Logo";
 import { WhatsAppIcon } from "./WhatsAppIcon";
 import { INDUSTRIES, NAV, SITE } from "@/lib/site";
+import { PROMO, usePromoActive } from "@/lib/promo";
 
 const LINKS = NAV;
 
@@ -13,6 +14,7 @@ export function Header() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const [ind, setInd] = useState(false);
+  const promo = usePromoActive();
 
   useEffect(() => {
     const on = () => setScrolled(window.scrollY > 24);
@@ -27,6 +29,14 @@ export function Header() {
 
   return (
     <header className="fixed inset-x-0 top-0 z-50">
+      {promo && (
+        <Link
+          href="/pricing"
+          className="block bg-amber px-4 py-2 text-center text-[13px] font-medium text-ink transition hover:bg-amber/90"
+        >
+          Holiday offer: {PROMO.percent}% off your first month on any plan, until {PROMO.endLabel}. Code {PROMO.code} →
+        </Link>
+      )}
       <div className="container-x pt-3">
         <div
           className={`flex items-center justify-between gap-4 rounded-full border px-3 py-2 pl-5 transition-all duration-500 ${

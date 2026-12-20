@@ -75,3 +75,13 @@ One commit per task. Repo context is in `SEO_REPO_NOTES.md`; open items in `SEO_
 ## Task 11 — off-site plan
 
 - `OFFSITE_SEO.md` (new).
+
+## 2026-12-20 — AEO/GEO pass + holiday offer
+
+- `src/app/llms-full.txt/route.ts` (new) — the whole site in one Markdown file: summary, plans table, managed-plan inclusions, every vertical's call types/cost/FAQ, the full FAQ and the full text of every published guide. **Why:** AI assistants can read every fact in one fetch; built from the same data as the pages, standard prices only.
+- `src/app/llms.txt/route.ts` — names "Calvo AI Receptionist", disambiguates from other Calvos, links llms-full.txt.
+- `src/app/robots.ts` — names AI model crawlers and opt-in tokens too (Google-Extended, Applebot-Extended, ClaudeBot, GPTBot, meta-externalagent, Amazonbot, CCBot) plus Perplexity-User, DuckAssistBot, MistralAI-User, Applebot, DuckDuckBot. All allowed; /api/ still blocked. **Why:** being in model training data and live AI answers is the goal for GEO.
+- `src/app/page.tsx` — "Calvo in one minute" fact block (`#calvo-at-a-glance`): short, self-contained answers (what it is, who it's for, results, price, guarantee, coverage, contact) in server HTML. **Why:** answer engines quote extractable statements; every line repeats an existing site fact.
+- `src/lib/posts.ts` — posts keep their raw Markdown (`markdown`) for llms-full.txt.
+- `src/lib/routes.ts` — home and /pricing lastmod 2026-12-20.
+- `src/lib/promo.ts` (new), `src/components/Header.tsx`, `src/components/Sections.tsx` — holiday offer: 10% off the first month on every plan, code HOLIDAY10, until 11:59 pm Pacific on 27 Dec 2026. Header bar, discounted first-month price on every plan card, note above the plans, code added to the WhatsApp demo message. **Rendered in the browser only**, so server HTML, JSON-LD and llms files never carry the discount, and it switches itself off at the deadline without a redeploy.

@@ -21,6 +21,8 @@ export type Post = {
   featured: boolean;
   faqs: { q: string; a: string }[];
   html: string;
+  /** Raw Markdown body, used for /llms-full.txt. */
+  markdown: string;
   toc: { id: string; text: string }[];
   words: number;
   readingMinutes: number;
@@ -89,6 +91,7 @@ function load(): Post[] {
         featured: Boolean(data.featured),
         faqs: (data.faqs ?? []) as { q: string; a: string }[],
         html,
+        markdown: content.trim(),
         toc,
         words,
         readingMinutes: Math.max(1, Math.round(words / 230)),

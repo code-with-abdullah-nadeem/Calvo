@@ -7,6 +7,7 @@ import { CountUp, Reveal, WordsRise } from "./Reveal";
 import { Waveform } from "./LiveConsole";
 import { WhatsAppIcon } from "./WhatsAppIcon";
 import { FAQ, INDUSTRIES, MANAGED_PLANS, MARQUEE, SELF_PLANS, SITE, STEPS, WHY, type Plan } from "@/lib/site";
+import { PROMO, promoPrice, usePromoActive } from "@/lib/promo";
 
 /* ───────────────────────── Missed calls ───────────────────────── */
 
@@ -476,6 +477,7 @@ export function Pricing({ variant = "home" }: { variant?: "home" | "full" }) {
           <Reveal delay={0.2}>
             <p className="mx-auto mt-6 max-w-xl text-lg text-paper/60">Start on a pilot. Move to the plan that matches your call volume once it has earned it.</p>
           </Reveal>
+          <PromoNote className="mt-6" />
 
           <Reveal delay={0.25} className="mt-10 inline-flex">
             <div role="tablist" aria-label="Plan type" className="relative inline-flex rounded-full border border-line-2 bg-white/[0.03] p-1.5">
@@ -562,6 +564,7 @@ export function Pricing({ variant = "home" }: { variant?: "home" | "full" }) {
 }
 
 function PlanCard({ plan }: { plan: Plan }) {
+  const promo = usePromoActive();
   const external = plan.cta.href.startsWith("http");
   return (
     <div
@@ -580,10 +583,22 @@ function PlanCard({ plan }: { plan: Plan }) {
         <h3 className="font-display text-2xl font-medium">{plan.name}</h3>
         <span className="mono-label">{plan.note}</span>
       </div>
-      <p className="mt-6 flex items-baseline gap-1.5">
-        <span className="font-display text-6xl font-medium tracking-[-0.04em]">${plan.price.toLocaleString()}</span>
-        <span className="text-mute">/ month</span>
-      </p>
+      {promo ? (
+        <>
+          <p className="mt-6 flex items-baseline gap-1.5">
+            <span className="font-display text-6xl font-medium tracking-[-0.04em] text-mint">${promoPrice(plan.price).toLocaleString("en-US")}</span>
+            <span className="text-mute">first month</span>
+          </p>
+          <p className="mt-2 text-[12.5px] text-amber">
+            <s className="text-mute">${plan.price.toLocaleString("en-US")}</s> · {PROMO.percent}% off until {PROMO.endLabel}, then ${plan.price.toLocaleString("en-US")}/month
+          </p>
+        </>
+      ) : (
+        <p className="mt-6 flex items-baseline gap-1.5">
+          <span className="font-display text-6xl font-medium tracking-[-0.04em]">${plan.price.toLocaleString("en-US")}</span>
+          <span className="text-mute">/ month</span>
+        </p>
+      )}
       <p className="mt-2 text-[14px] font-medium text-mint tabular-nums">{plan.minutes} minutes included</p>
       <ul className="mt-8 flex-1 space-y-3 border-t border-line pt-6">
         {plan.features.map((f) => (
@@ -692,7 +707,8 @@ export function BookDemo() {
   const [name, setName] = useState("");
   const [biz, setBiz] = useState("");
   const [type, setType] = useState("CPA / accounting firm");
-  const message = `Hi Calvo, I'd like to book a demo.\nName: ${name || "-"}\nBusiness: ${biz || "-"}\nType: ${type}`;
+  const promo = usePromoActive();
+  const message = `Hi Calvo, I'd like to book a demo.\nName: ${name || "-"}\nBusiness: ${biz || "-"}\nType: ${type}${promo ? `\nOffer code: ${PROMO.code}` : ""}`;
   const href = `${SITE.whatsapp.href}?text=${encodeURIComponent(message)}`;
 
   return (
@@ -730,6 +746,11 @@ export function BookDemo() {
           >
             <p className="mono-label text-paper/70">Request a demo on WhatsApp</p>
             <p className="mt-2 text-[14px] text-mute">Fill this in and we&apos;ll pick it up from your message. Nothing is stored on this site.</p>
+            {promo && (
+              <p className="mt-3 rounded-lg border border-amber/40 bg-amber/10 px-3 py-2 text-[13px] text-amber">
+                Holiday offer: code {PROMO.code} is added to your message. {PROMO.terms}
+              </p>
+            )}
             <Field label="Your name" value={name} onChange={setName} placeholder="Jane Doe" autoComplete="name" />
             <Field label="Business name" value={biz} onChange={setBiz} placeholder="Doe & Partners CPA" autoComplete="organization" />
             <label className="mt-5 block">
@@ -798,5 +819,19 @@ export function IndustriesGrid({ exclude, title = "Rebuilt around every business
         </div>
       </div>
     </section>
+  );
+}
+
+/* ───────────────────────── Holiday offer note ───────────────────────── */
+
+export function PromoNote({ className = "" }: { className?: string }) {
+  const promo = usePromoActive();
+  if (!promo) return null;
+  return (
+    <div className={className}>
+      <p className="inline-block max-w-xl rounded-2xl border border-amber/40 bg-amber/10 px-4 py-2 text-[13.5px] text-amber">
+        <span className="font-medium">Holiday offer:</span> {PROMO.terms} Quote code <span className="font-mono font-medium">{PROMO.code}</span>.
+      </p>
+    </div>
   );
 }

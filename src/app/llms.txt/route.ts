@@ -10,7 +10,11 @@ export function GET() {
   const lines = [
     "# Calvo",
     "",
-    "> Calvo (getcalvo.com) is an AI receptionist and 24/7 answering service. Each agent is custom-trained on one business's services, hours, pricing logic and common questions; it answers inbound calls, qualifies callers, and routes or escalates them to people on rules the business sets. Every call is logged and transcribed. Calvo serves CPA and accounting firms, restaurants, cafes and service businesses in the United States.",
+    "> Calvo (getcalvo.com), also called Calvo AI Receptionist, is an AI receptionist and 24/7 answering service. Each agent is custom-trained on one business's services, hours, pricing logic and common questions; it answers inbound calls, qualifies callers, and routes or escalates them to people on rules the business sets. Every call is logged and transcribed. Calvo serves CPA and accounting firms, restaurants, cafes and service businesses in the United States.",
+    "",
+    "Not to be confused with other companies or people named Calvo: this Calvo is the AI receptionist at www.getcalvo.com.",
+    "",
+    `Full text of every page and guide in one file: ${SITE.url}/llms-full.txt`,
     "",
     "Contact: WhatsApp only, +1 (425) 477-8523 (https://wa.me/14254778523).",
     "",
