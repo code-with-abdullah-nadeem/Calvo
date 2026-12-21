@@ -25,15 +25,19 @@ Search-volume notes come from the SEO brief of 2026-12-10 (US, monthly estimates
 - [x] answering service cost — How much does an answering service cost? Pricing models compared — commercial — /pricing — `answering-service-cost`
 - [x] virtual receptionist cost — Virtual receptionist vs AI receptionist cost: what you actually pay for — commercial — /pricing — `virtual-receptionist-cost`
 - [x] cost of a receptionist — What does a full-time receptionist cost? Wages, overhead and alternatives (use BLS data, linked) — informational — /pricing — `cost-of-a-receptionist`
-- [ ] ai phone answering service pricing — AI phone answering pricing: per-minute vs flat plans explained — commercial — /pricing
-- [ ] after hours answering service cost — After-hours answering: what it costs and when it pays for itself — commercial — /pricing
-- [ ] answering service per minute vs per call — Per-minute vs per-call answering service pricing: which is cheaper for you? — commercial — /pricing
+- [x] ai phone answering service pricing — AI phone answering pricing: per-minute vs flat plans explained — commercial — /pricing — `ai-phone-answering-service-pricing`
+- [x] after hours answering service cost — After-hours answering: what it costs and when it pays for itself — commercial — /pricing — `after-hours-answering-service-cost`
+- [x] answering service per minute vs per call — Per-minute vs per-call answering service pricing: which is cheaper for you? — commercial — /pricing — `per-minute-vs-per-call-answering-service-pricing`
 - [ ] part time receptionist vs answering service — Part-time receptionist vs answering service: cost and coverage compared — commercial — /pricing
+
+## Week of 2026-12-21
+
+Done this week (marked below): ai phone answering service pricing, after hours answering service cost, per-minute vs per-call, ai answering service for accounting firms. `part time receptionist vs answering service` stays open.
 
 ## CPA & accounting cluster (only vertical with proof)
 
 - [x] ai receptionist for accountants (pos 84 in GSC) — AI receptionist for accountants: setup, rules and what to expect — commercial — /for-cpa-firms — `ai-receptionist-for-accountants`
-- [ ] ai answering service for accountants (pos 94) — AI answering service for accounting firms: a buyer's checklist — commercial — /for-cpa-firms
+- [x] ai answering service for accountants (pos 94) — AI answering service for accounting firms: a buyer's checklist — commercial — /for-cpa-firms — `ai-answering-service-for-accounting-firms`
 - [ ] tax season client communication — Tax-season client communication plan for small firms — informational — /for-cpa-firms
 - [ ] cpa firm missed calls — How to measure missed calls at a CPA firm (and set a target) — informational — /for-cpa-firms
 - [ ] bookkeeper answering service — Answering service for bookkeepers: which calls to route where — commercial — /for-cpa-firms
@@ -91,3 +95,10 @@ Search-volume notes come from the SEO brief of 2026-12-10 (US, monthly estimates
 - [ ] call recording laws by state — Call recording consent: one-party vs all-party states (link statutes) — informational — /privacy
 - [ ] tcpa ai voice — The FCC's 2024 AI-voice ruling: what it means for outbound vs inbound calls — informational — /
 - [ ] ai disclosure on phone calls — Should your AI receptionist say it's an AI? — informational — /
+
+## Added week of 2026-12-21
+
+- [ ] accounting firm voicemail — Accounting firm voicemail: why clients hang up and what to do instead — informational — /for-cpa-firms
+- [ ] answering service for law firms — Answering service for law firms: intake calls, urgency rules and what must reach an attorney (no legal advice) — commercial — /for-businesses
+- [ ] ai receptionist for property management — AI receptionist for property management: maintenance calls, after-hours emergencies and tenant questions — commercial — /for-businesses
+- [ ] answering service for contractors — Answering service for contractors: catching job enquiries while you are on site — commercial — /for-businesses

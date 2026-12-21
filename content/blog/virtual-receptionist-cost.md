@@ -4,7 +4,7 @@ description: "Virtual receptionist cost explained: how live and AI services are 
 category: "Comparison"
 keyword: "virtual receptionist cost"
 datePublished: "2026-12-14"
-dateModified: "2026-12-14"
+dateModified: "2026-12-21"
 draft: false
 faqs:
   - q: "What is the difference between a virtual receptionist and an AI receptionist?"
@@ -106,3 +106,4 @@ Calculate your monthly minutes, shortlist two options of different types, and as
 - [AI receptionist cost: self-configure vs managed plans](/blog/ai-receptionist-cost)
 - [What is an AI receptionist?](/blog/what-is-an-ai-receptionist)
 - [Calvo plans and pricing](/pricing)
+- [AI phone answering service pricing: per-minute vs flat plans](/blog/ai-phone-answering-service-pricing)

@@ -4,7 +4,7 @@ description: "An AI receptionist for accountants answers calls 24/7 and routes t
 category: "For CPA firms"
 keyword: "ai receptionist for accountants"
 datePublished: "2026-12-14"
-dateModified: "2026-12-14"
+dateModified: "2026-12-21"
 draft: false
 faqs:
   - q: "What can an AI receptionist do for an accounting firm?"
@@ -116,3 +116,4 @@ Self-configure plans are Starter at $100/month (150 minutes), Growth at $150/mon
 - [What is an AI receptionist?](/blog/what-is-an-ai-receptionist)
 - [Is it legal to use an AI receptionist?](/blog/is-an-ai-receptionist-legal)
 - [AI receptionist cost: self-configure vs managed plans](/blog/ai-receptionist-cost)
+- [AI answering service for accounting firms: a buyer's checklist](/blog/ai-answering-service-for-accounting-firms)

@@ -4,7 +4,7 @@ description: "What an AI receptionist costs, why prices differ so much between s
 category: "Pricing guide"
 keyword: "ai receptionist cost"
 datePublished: "2026-12-11"
-dateModified: "2026-12-14"
+dateModified: "2026-12-21"
 draft: false
 faqs:
   - q: "How much does an AI receptionist cost per month?"
@@ -121,3 +121,4 @@ Choose self-configure if your call volume is light, your business is simple to d
 - [How Calvo works for service businesses](/for-businesses)
 - [Answering service cost: pricing models compared](/blog/answering-service-cost)
 - [Virtual receptionist cost vs AI receptionist cost](/blog/virtual-receptionist-cost)
+- [AI phone answering service pricing: per-minute vs flat plans](/blog/ai-phone-answering-service-pricing)

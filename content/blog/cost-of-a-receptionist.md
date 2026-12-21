@@ -4,7 +4,7 @@ description: "What does a full-time receptionist cost? See BLS pay data, the ove
 category: "Pricing guide"
 keyword: "cost of a receptionist"
 datePublished: "2026-12-14"
-dateModified: "2026-12-14"
+dateModified: "2026-12-21"
 draft: false
 faqs:
   - q: "How much does a receptionist cost per year?"
@@ -103,3 +103,4 @@ For a detailed look at how pricing works for AI, see [AI receptionist cost](/blo
 - [AI receptionist cost: self-configure vs managed plans](/blog/ai-receptionist-cost)
 - [What is an AI receptionist?](/blog/what-is-an-ai-receptionist)
 - [Calvo plans and pricing](/pricing)
+- [After hours answering service cost: what it is and when it pays](/blog/after-hours-answering-service-cost)
