@@ -29,6 +29,9 @@ export function Footer() {
         />
         <div className="md:col-span-2">
           <h2 className="mono-label mb-4">Get in touch</h2>
+          <a href={`mailto:${SITE.email}`} className="mb-3 block text-[15px] hover:text-mint">
+            {SITE.email}
+          </a>
           <a href={SITE.whatsapp.href} className="block text-[15px] tabular-nums hover:text-mint" target="_blank" rel="noopener noreferrer">
             {SITE.whatsapp.label}
           </a>

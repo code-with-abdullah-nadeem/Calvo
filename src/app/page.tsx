@@ -86,7 +86,7 @@ const GLANCE: [string, React.ReactNode][] = [
   ["Guarantee", "The managed Pilot is a 30-day pilot with a full refund if there is no measurable improvement, agreed with you up front."],
   ["Coverage", "24/7, including after hours and weekends. Natural conversation, no phone tree, and you keep your existing number."],
   ["What you get", "Every call logged and transcribed, outcomes in a dashboard, and on managed plans real-time CRM sync."],
-  ["Contact", `WhatsApp only: ${SITE.whatsapp.label}.`],
+  ["Contact", `WhatsApp: ${SITE.whatsapp.label}. Email: ${SITE.email}.`],
 ];
 
 function AtAGlance() {

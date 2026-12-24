@@ -80,7 +80,7 @@ export default function Privacy() {
           h: "Your rights",
           p: [
             "Depending on where you live, you may have the right to access, correct, delete, or export your personal information, to object to or restrict processing, and to complain to a supervisory authority.",
-            "To exercise any of these, contact us on the WhatsApp number published on this site. If your data was processed on behalf of one of our clients, we will refer the request to that client and support them in answering it.",
+            "To exercise any of these, contact us at hello@getcalvo.com or on the WhatsApp number published on this site. If your data was processed on behalf of one of our clients, we will refer the request to that client and support them in answering it.",
           ],
         },
         { h: "Cookies", p: ["This site uses only the cookies needed to serve and secure the pages. We do not set advertising or cross-site tracking cookies."] },

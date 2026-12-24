@@ -733,7 +733,10 @@ export function BookDemo() {
               <WhatsAppIcon /> Message us on WhatsApp
             </a>
           </Reveal>
-          <p className="mt-4 text-[13px] text-mute">We only take enquiries on WhatsApp: {SITE.whatsapp.label}.</p>
+          <p className="mt-4 text-[13px] text-mute">
+            WhatsApp: {SITE.whatsapp.label}. Email:{" "}
+            <a href={`mailto:${SITE.email}`} className="text-mint hover:underline">{SITE.email}</a>.
+          </p>
         </div>
 
         <Reveal delay={0.15} className="pane bg-ink-2/80 p-7 sm:p-9">

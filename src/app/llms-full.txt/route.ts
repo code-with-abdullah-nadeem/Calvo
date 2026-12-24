@@ -24,7 +24,7 @@ export function GET() {
     "- Result: one CPA firm client cut its missed-call rate from 32% to 5% and attributed a 13% revenue lift to recovered calls. One client's result, not a guarantee.",
     "- Pricing: self-configure plans from $100/month; managed plans (Calvo builds and runs the agent) from $1,000/month.",
     "- Guarantee: the managed Pilot is a 30-day pilot with a full refund if there is no measurable improvement, agreed up front.",
-    `- Contact: WhatsApp only, ${SITE.whatsapp.label} (${SITE.whatsapp.href}).`,
+    `- Contact: WhatsApp ${SITE.whatsapp.label} (${SITE.whatsapp.href}) or email ${SITE.email}.`,
     `- LinkedIn: ${SITE.profiles.linkedin}`,
     "",
     "## How it works",

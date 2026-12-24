@@ -16,7 +16,7 @@ export function GET() {
     "",
     `Full text of every page and guide in one file: ${SITE.url}/llms-full.txt`,
     "",
-    "Contact: WhatsApp only, +1 (425) 477-8523 (https://wa.me/14254778523).",
+    "Contact: WhatsApp +1 (425) 477-8523 (https://wa.me/14254778523) or email hello@getcalvo.com.",
     "",
     "## Solutions",
     ...INDUSTRIES.map((i) => `- [${i.metaTitle.replace(/ \| Calvo$/, "")}](${SITE.url}/${i.slug}): ${i.metaDescription}`),

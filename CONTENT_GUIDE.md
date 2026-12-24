@@ -43,7 +43,7 @@ faqs:                      # 3–5 questions. Shown on the page AND used for FAQ
 - Overage terms are not published; they are confirmed with you on WhatsApp.
 - The only result: **one CPA firm client cut its missed call rate from 32% to 5% and attributed a 13% revenue lift to recovered calls.** Always add "one client's numbers, not a guarantee". Never apply it to other industries.
 - Calvo is not a substitute for a person when a call is urgent, medical, legal or safety-critical; escalation rules exist for that.
-- Contact: **WhatsApp only**, +1 (425) 477-8523 (https://wa.me/14254778523). Never publish a phone number to call, and never tell readers to "call us"; say "message us on WhatsApp".
+- Contact: **WhatsApp** +1 (425) 477-8523 (https://wa.me/14254778523) or email hello@getcalvo.com. Never publish a phone number to call, and never tell readers to "call us".
 
 **Never write:**
 
